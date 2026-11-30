@@ -5,8 +5,11 @@ create or replace function public._assert_order_stock_available(
   _shop uuid, _lines jsonb, _exclude_order uuid
 ) returns void
 language plpgsql security definer set search_path = public as $$
-declare r record; a record; v_reserved numeric; v_available numeric; v_label text;
+declare r record; a record; v_reserved numeric; v_available numeric; v_label text; v_allow_negative boolean;
 begin
+  select coalesce(s.allow_negative_stock, false) into v_allow_negative
+    from public.shops s where s.id = _shop;
+
   if _lines is null or jsonb_typeof(_lines) <> 'array' then
     raise exception 'Lignes de stock invalides.' using errcode = 'GS422';
   end if;
@@ -39,7 +42,8 @@ begin
        and (_exclude_order is null or o.id <> _exclude_order);
 
     v_available := a.stock_qty - v_reserved;
-    if v_available < r.requested then
+    -- Negative stock is allowed only when it does not consume quantity committed to active orders.
+    if (not v_allow_negative or v_reserved > 0) and v_available < r.requested then
       v_label := a.product_name
         || case when coalesce(a.variant_name, '') <> '' then ' (' || a.variant_name || ')' else '' end;
       raise exception
