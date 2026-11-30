@@ -1,5 +1,5 @@
 -- Protect stock committed to active orders from concurrent or direct sales.
--- Active orders reserve stock in en_attente, confirmee and preparee states.
+-- Only confirmed and prepared orders reserve stock, matching public.article_stock.
 
 create or replace function public._assert_order_stock_available(
   _shop uuid, _lines jsonb, _exclude_order uuid
@@ -35,7 +35,7 @@ begin
       join public.orders o on o.id = ol.order_id and o.shop_id = ol.shop_id
      where ol.shop_id = _shop
        and ol.article_id = r.article_id
-       and o.status in ('en_attente', 'confirmee', 'preparee')
+       and o.status in ('confirmee', 'preparee')
        and (_exclude_order is null or o.id <> _exclude_order);
 
     v_available := a.stock_qty - v_reserved;
@@ -140,7 +140,7 @@ begin
 end
 $$;
 
--- Reserve stock atomically when creating a new order.
+-- Draft orders remain unreserved until they are confirmed.
 create or replace function public.create_order(
   _shop uuid, _operation_key uuid, _customer_id uuid, _price_tier text,
   _expected_date date, _note text, _lines jsonb, _deposit jsonb
@@ -169,7 +169,6 @@ begin
   end if;
 
   v_resolved := public._resolve_lines(_shop, v_tier, _lines);
-  perform public._assert_order_stock_available(_shop, v_resolved, null);
 
   insert into public.orders (
     shop_id, number, customer_id, price_tier, expected_date, note, operation_key, created_by
@@ -204,7 +203,7 @@ begin
 end
 $$;
 
--- Editing a pending order must replace its reservation atomically as well.
+-- Pending orders remain editable without reserving stock.
 create or replace function public.edit_order(
   _shop uuid, _order uuid, _customer_id uuid, _price_tier text,
   _expected_date date, _note text, _lines jsonb
@@ -233,7 +232,6 @@ begin
   end if;
 
   resolved := public._resolve_lines(_shop, _price_tier, _lines);
-  perform public._assert_order_stock_available(_shop, resolved, _order);
 
   delete from public.order_lines where order_id = _order;
   for l in select * from jsonb_array_elements(resolved) loop
@@ -260,3 +258,50 @@ $$;
 
 revoke all on function public._assert_order_stock_available(uuid, jsonb, uuid) from public, anon, authenticated;
 grant execute on function public._assert_order_stock_available(uuid, jsonb, uuid) to service_role;
+
+
+-- Confirmation is the moment a pending order starts reserving stock.
+-- The helper locks all affected article rows in stable order, serializing this
+-- transition against direct sales and other order confirmations.
+create or replace function public.set_order_status(_shop uuid, _order uuid, _status text)
+returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  o record;
+  v_lines jsonb;
+begin
+  perform public._assert_can_write(_shop);
+  select * into o from public.orders od
+   where od.id = _order and od.shop_id = _shop
+   for update;
+  if not found then raise exception 'Commande introuvable.' using errcode = 'GS404'; end if;
+  if o.status = _status then return; end if;
+
+  if not (
+    (o.status = 'en_attente' and _status = 'confirmee')
+    or (o.status = 'confirmee' and _status = 'preparee')
+    or (o.status = 'preparee' and _status = 'confirmee')
+  ) then
+    raise exception 'Changement de statut impossible depuis ce statut.' using errcode = 'GS422';
+  end if;
+
+  if _status = 'confirmee' then
+    select coalesce(
+      jsonb_agg(jsonb_build_object('article_id', ol.article_id, 'base_quantity', ol.base_quantity)
+                order by ol.article_id),
+      '[]'::jsonb
+    )
+      into v_lines
+      from public.order_lines ol
+     where ol.order_id = _order and ol.shop_id = _shop;
+    perform public._assert_order_stock_available(_shop, v_lines, _order);
+  end if;
+
+  update public.orders
+     set status = _status,
+         updated_at = now(),
+         confirmed_at = case when _status = 'confirmee' then coalesce(confirmed_at, now()) else confirmed_at end,
+         prepared_at = case when _status = 'preparee' then now() else prepared_at end
+   where id = _order;
+end
+$$;
