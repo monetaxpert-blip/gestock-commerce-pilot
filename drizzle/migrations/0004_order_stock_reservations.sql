@@ -7,8 +7,8 @@ create or replace function public._assert_order_stock_available(
 language plpgsql security definer set search_path = public as $$
 declare r record; a record; v_reserved numeric; v_available numeric; v_label text; v_allow_negative boolean;
 begin
-  select coalesce(s.allow_negative_stock, false) into v_allow_negative
-    from public.shops s where s.id = _shop;
+  select coalesce((select s.allow_negative_stock from public.shops s where s.id = _shop), false)
+    into v_allow_negative;
 
   if _lines is null or jsonb_typeof(_lines) <> 'array' then
     raise exception 'Lignes de stock invalides.' using errcode = 'GS422';
