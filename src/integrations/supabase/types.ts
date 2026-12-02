@@ -33,6 +33,7 @@ export type Database = {
           updated_at: string
           variant_name: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           avg_cost?: number
@@ -94,6 +95,7 @@ export type Database = {
           parent_id: string | null
           shop_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -139,6 +141,7 @@ export type Database = {
           shop_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           archived_at?: string | null
@@ -182,6 +185,7 @@ export type Database = {
           shop_id: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           doc_type: string
           last_value?: number
@@ -222,6 +226,7 @@ export type Database = {
           unit_price: number
           variant_name: string
         }
+        ComputedFields: never
         Insert: {
           article_id: string
           base_quantity: number
@@ -311,6 +316,7 @@ export type Database = {
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cancel_reason?: string | null
           cancelled_at?: string | null
@@ -398,6 +404,7 @@ export type Database = {
           product_id: string
           shop_id: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           created_at?: string
@@ -449,6 +456,7 @@ export type Database = {
           sale_id: string | null
           shop_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -532,8 +540,9 @@ export type Database = {
           shop_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          allow_decimal?: boolean | null
+          allow_decimal?: never
           archived_at?: string | null
           base_unit: string
           category_id?: string | null
@@ -547,7 +556,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          allow_decimal?: boolean | null
+          allow_decimal?: never
           archived_at?: string | null
           base_unit?: string
           category_id?: string | null
@@ -585,6 +594,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string
@@ -617,6 +627,7 @@ export type Database = {
           unit_cost: number
           variant_name: string
         }
+        ComputedFields: never
         Insert: {
           article_id: string
           base_quantity: number
@@ -691,6 +702,7 @@ export type Database = {
           supplier_name: string | null
           total_cost: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -747,6 +759,7 @@ export type Database = {
           unit_price: number
           variant_name: string
         }
+        ComputedFields: never
         Insert: {
           article_id: string
           base_quantity: number
@@ -845,6 +858,7 @@ export type Database = {
           subtotal: number
           total: number
         }
+        ComputedFields: never
         Insert: {
           amount_due?: number
           amount_paid?: number
@@ -931,6 +945,7 @@ export type Database = {
           shop_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           role?: string
@@ -971,6 +986,7 @@ export type Database = {
           trial_ends_at: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           allow_negative_stock?: boolean
@@ -1027,6 +1043,7 @@ export type Database = {
           unit_cost: number
           value: number
         }
+        ComputedFields: never
         Insert: {
           article_id: string
           avg_cost_after: number
@@ -1099,6 +1116,7 @@ export type Database = {
           shop_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           contact_phone: string
           created_at?: string
@@ -1155,6 +1173,7 @@ export type Database = {
           stock_qty: number | null
           variant_name: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "articles_product_id_fkey"
@@ -1188,6 +1207,7 @@ export type Database = {
           shop_id: string | null
           total_spent: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "customers_shop_id_fkey"
@@ -1354,6 +1374,18 @@ export type Database = {
           _shop: string
         }
         Returns: string
+      }
+      edit_order: {
+        Args: {
+          _customer_id: string
+          _expected_date: string
+          _lines: Json
+          _note: string
+          _order: string
+          _price_tier: string
+          _shop: string
+        }
+        Returns: undefined
       }
       get_dashboard: { Args: { _shop: string }; Returns: Json }
       get_period_report: {
