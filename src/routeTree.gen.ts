@@ -167,14 +167,14 @@ export interface FileRoutesByFullPath {
   '/app/benefices': typeof AuthenticatedAppBeneficesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/app/': typeof AuthenticatedAppIndexRoute
+  '/app/commandes/$id': typeof AuthenticatedAppCommandesIdRoute
+  '/app/commandes/nouveau': typeof AuthenticatedAppCommandesNouveauRoute
   '/app/produits/$id': typeof AuthenticatedAppProduitsIdRoute
   '/app/produits/nouveau': typeof AuthenticatedAppProduitsNouveauRoute
   '/app/ventes/$id': typeof AuthenticatedAppVentesIdRoute
   '/app/ventes/caisse': typeof AuthenticatedAppVentesCaisseRoute
   '/app/clients/': typeof AuthenticatedAppClientsIndexRoute
   '/app/commandes/': typeof AuthenticatedAppCommandesIndexRoute
-  '/app/commandes/$id': typeof AuthenticatedAppCommandesIdRoute
-  '/app/commandes/nouveau': typeof AuthenticatedAppCommandesNouveauRoute
   '/app/produits/': typeof AuthenticatedAppProduitsIndexRoute
   '/app/stock/': typeof AuthenticatedAppStockIndexRoute
   '/app/ventes/': typeof AuthenticatedAppVentesIndexRoute
@@ -189,14 +189,14 @@ export interface FileRoutesByTo {
   '/app/benefices': typeof AuthenticatedAppBeneficesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/app': typeof AuthenticatedAppIndexRoute
+  '/app/commandes/$id': typeof AuthenticatedAppCommandesIdRoute
+  '/app/commandes/nouveau': typeof AuthenticatedAppCommandesNouveauRoute
   '/app/produits/$id': typeof AuthenticatedAppProduitsIdRoute
   '/app/produits/nouveau': typeof AuthenticatedAppProduitsNouveauRoute
   '/app/ventes/$id': typeof AuthenticatedAppVentesIdRoute
   '/app/ventes/caisse': typeof AuthenticatedAppVentesCaisseRoute
   '/app/clients': typeof AuthenticatedAppClientsIndexRoute
   '/app/commandes': typeof AuthenticatedAppCommandesIndexRoute
-  '/app/commandes/$id': typeof AuthenticatedAppCommandesIdRoute
-  '/app/commandes/nouveau': typeof AuthenticatedAppCommandesNouveauRoute
   '/app/produits': typeof AuthenticatedAppProduitsIndexRoute
   '/app/stock': typeof AuthenticatedAppStockIndexRoute
   '/app/ventes': typeof AuthenticatedAppVentesIndexRoute
@@ -214,14 +214,14 @@ export interface FileRoutesById {
   '/_authenticated/app/benefices': typeof AuthenticatedAppBeneficesRoute
   '/_authenticated/app/parametres': typeof AuthenticatedAppParametresRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
+  '/_authenticated/app/commandes/$id': typeof AuthenticatedAppCommandesIdRoute
+  '/_authenticated/app/commandes/nouveau': typeof AuthenticatedAppCommandesNouveauRoute
   '/_authenticated/app/produits/$id': typeof AuthenticatedAppProduitsIdRoute
   '/_authenticated/app/produits/nouveau': typeof AuthenticatedAppProduitsNouveauRoute
   '/_authenticated/app/ventes/$id': typeof AuthenticatedAppVentesIdRoute
   '/_authenticated/app/ventes/caisse': typeof AuthenticatedAppVentesCaisseRoute
   '/_authenticated/app/clients/': typeof AuthenticatedAppClientsIndexRoute
   '/_authenticated/app/commandes/': typeof AuthenticatedAppCommandesIndexRoute
-  '/_authenticated/app/commandes/$id': typeof AuthenticatedAppCommandesIdRoute
-  '/_authenticated/app/commandes/nouveau': typeof AuthenticatedAppCommandesNouveauRoute
   '/_authenticated/app/produits/': typeof AuthenticatedAppProduitsIndexRoute
   '/_authenticated/app/stock/': typeof AuthenticatedAppStockIndexRoute
   '/_authenticated/app/ventes/': typeof AuthenticatedAppVentesIndexRoute
@@ -239,14 +239,14 @@ export interface FileRouteTypes {
     | '/app/benefices'
     | '/app/parametres'
     | '/app/'
+    | '/app/commandes/$id'
+    | '/app/commandes/nouveau'
     | '/app/produits/$id'
     | '/app/produits/nouveau'
     | '/app/ventes/$id'
     | '/app/ventes/caisse'
     | '/app/clients/'
     | '/app/commandes/'
-    | '/app/commandes/$id'
-    | '/app/commandes/nouveau'
     | '/app/produits/'
     | '/app/stock/'
     | '/app/ventes/'
@@ -261,14 +261,14 @@ export interface FileRouteTypes {
     | '/app/benefices'
     | '/app/parametres'
     | '/app'
+    | '/app/commandes/$id'
+    | '/app/commandes/nouveau'
     | '/app/produits/$id'
     | '/app/produits/nouveau'
     | '/app/ventes/$id'
     | '/app/ventes/caisse'
     | '/app/clients'
     | '/app/commandes'
-    | '/app/commandes/$id'
-    | '/app/commandes/nouveau'
     | '/app/produits'
     | '/app/stock'
     | '/app/ventes'
@@ -285,14 +285,14 @@ export interface FileRouteTypes {
     | '/_authenticated/app/benefices'
     | '/_authenticated/app/parametres'
     | '/_authenticated/app/'
+    | '/_authenticated/app/commandes/$id'
+    | '/_authenticated/app/commandes/nouveau'
     | '/_authenticated/app/produits/$id'
     | '/_authenticated/app/produits/nouveau'
     | '/_authenticated/app/ventes/$id'
     | '/_authenticated/app/ventes/caisse'
     | '/_authenticated/app/clients/'
     | '/_authenticated/app/commandes/'
-    | '/_authenticated/app/commandes/$id'
-    | '/_authenticated/app/commandes/nouveau'
     | '/_authenticated/app/produits/'
     | '/_authenticated/app/stock/'
     | '/_authenticated/app/ventes/'
@@ -470,14 +470,14 @@ interface AuthenticatedAppRouteRouteChildren {
   AuthenticatedAppBeneficesRoute: typeof AuthenticatedAppBeneficesRoute
   AuthenticatedAppParametresRoute: typeof AuthenticatedAppParametresRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
+  AuthenticatedAppCommandesIdRoute: typeof AuthenticatedAppCommandesIdRoute
+  AuthenticatedAppCommandesNouveauRoute: typeof AuthenticatedAppCommandesNouveauRoute
   AuthenticatedAppProduitsIdRoute: typeof AuthenticatedAppProduitsIdRoute
   AuthenticatedAppProduitsNouveauRoute: typeof AuthenticatedAppProduitsNouveauRoute
   AuthenticatedAppVentesIdRoute: typeof AuthenticatedAppVentesIdRoute
   AuthenticatedAppVentesCaisseRoute: typeof AuthenticatedAppVentesCaisseRoute
   AuthenticatedAppClientsIndexRoute: typeof AuthenticatedAppClientsIndexRoute
   AuthenticatedAppCommandesIndexRoute: typeof AuthenticatedAppCommandesIndexRoute
-  AuthenticatedAppCommandesIdRoute: typeof AuthenticatedAppCommandesIdRoute
-  AuthenticatedAppCommandesNouveauRoute: typeof AuthenticatedAppCommandesNouveauRoute
   AuthenticatedAppProduitsIndexRoute: typeof AuthenticatedAppProduitsIndexRoute
   AuthenticatedAppStockIndexRoute: typeof AuthenticatedAppStockIndexRoute
   AuthenticatedAppVentesIndexRoute: typeof AuthenticatedAppVentesIndexRoute
@@ -489,14 +489,14 @@ const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
   AuthenticatedAppBeneficesRoute: AuthenticatedAppBeneficesRoute,
   AuthenticatedAppParametresRoute: AuthenticatedAppParametresRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
+  AuthenticatedAppCommandesIdRoute: AuthenticatedAppCommandesIdRoute,
+  AuthenticatedAppCommandesNouveauRoute: AuthenticatedAppCommandesNouveauRoute,
   AuthenticatedAppProduitsIdRoute: AuthenticatedAppProduitsIdRoute,
   AuthenticatedAppProduitsNouveauRoute: AuthenticatedAppProduitsNouveauRoute,
   AuthenticatedAppVentesIdRoute: AuthenticatedAppVentesIdRoute,
   AuthenticatedAppVentesCaisseRoute: AuthenticatedAppVentesCaisseRoute,
   AuthenticatedAppClientsIndexRoute: AuthenticatedAppClientsIndexRoute,
   AuthenticatedAppCommandesIndexRoute: AuthenticatedAppCommandesIndexRoute,
-  AuthenticatedAppCommandesIdRoute: AuthenticatedAppCommandesIdRoute,
-  AuthenticatedAppCommandesNouveauRoute: AuthenticatedAppCommandesNouveauRoute,
   AuthenticatedAppProduitsIndexRoute: AuthenticatedAppProduitsIndexRoute,
   AuthenticatedAppStockIndexRoute: AuthenticatedAppStockIndexRoute,
   AuthenticatedAppVentesIndexRoute: AuthenticatedAppVentesIndexRoute,
