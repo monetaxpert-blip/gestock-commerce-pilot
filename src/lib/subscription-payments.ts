@@ -114,3 +114,22 @@ export function validateProofContent(input: {
   if (!extension) return { ok: false, error: "L’extension du fichier ne correspond pas à son contenu." };
   return { ok: true, mime, extension };
 }
+
+
+export type SubscriptionReviewHistoryEntry = {
+  id: string;
+  request_id: string;
+  shop_id: string;
+  shop_name: string;
+  decision: "approved" | "rejected";
+  reviewed_at: string;
+  amount: number;
+  currency: string;
+  payment_method: PaymentMethod | null;
+  transaction_reference: string | null;
+  reason: string | null;
+  previous_plan: string;
+  previous_subscription_ends_at: string | null;
+  resulting_plan: string;
+  resulting_subscription_ends_at: string | null;
+};
