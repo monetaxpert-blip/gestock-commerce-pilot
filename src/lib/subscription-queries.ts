@@ -1,7 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { must, rpc } from "@/lib/rpc";
-import { PROOF_BUCKET, type AdminSubscriptionRequest } from "@/lib/subscription-payments";
+import { PROOF_BUCKET, type AdminSubscriptionRequest, type SubscriptionReviewHistoryEntry } from "@/lib/subscription-payments";
 
 export function subscriptionRequestsQuery(shopId: string) {
   return queryOptions({
@@ -49,3 +49,10 @@ export async function openPrivateProof(path: string): Promise<void> {
   link.click();
   link.remove();
 }
+
+
+export const adminSubscriptionReviewsQuery = queryOptions({
+  queryKey: ["admin-subscription-reviews"],
+  queryFn: () => rpc<SubscriptionReviewHistoryEntry[]>("list_subscription_payment_reviews", { _limit: 100 }),
+  staleTime: 15_000,
+});
