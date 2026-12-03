@@ -56,7 +56,6 @@ export function SubscriptionAdminPanel() {
   if (adminQuery.data !== true) return null;
 
   const requests = requestsQuery.data ?? [];
-  const pendingCount = requests.filter((request) => request.status === "pending").length;
 
   async function viewProof(id: string, path: string) {
     setOpening(id);
