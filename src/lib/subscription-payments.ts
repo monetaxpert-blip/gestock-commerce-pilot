@@ -12,8 +12,8 @@ export function normalizePaymentRecipient(raw: string | undefined | null): Payme
 
 export function getPaymentRecipient(method: PaymentMethod): PaymentRecipient {
   const raw = method === "wave"
-    ? import.meta.env.VITE_WAVE_PAYMENT_RECIPIENT
-    : import.meta.env.VITE_ORANGE_MONEY_PAYMENT_RECIPIENT;
+    ? import.meta.env["VITE_WAVE_PAYMENT_RECIPIENT"]
+    : import.meta.env["VITE_ORANGE_MONEY_PAYMENT_RECIPIENT"];
   return normalizePaymentRecipient(raw);
 }
 export const PROOF_BUCKET = "subscription-proofs";
