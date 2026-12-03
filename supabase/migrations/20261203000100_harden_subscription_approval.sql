@@ -77,15 +77,15 @@ begin
   end if;
 
   -- Re-check every critical payment field on the server immediately before activation.
-  if r.payment_method not in ('wave', 'orange_money')
+  if r.payment_method is null or r.payment_method not in ('wave', 'orange_money')
      or nullif(btrim(coalesce(r.transaction_reference, '')), '') is null
      or char_length(r.transaction_reference) < 3
      or char_length(r.transaction_reference) > 100
-     or r.amount <> 9900
-     or r.currency <> 'XOF'
-     or r.duration_days <> 30
+     or r.amount is distinct from 9900
+     or r.currency is distinct from 'XOF'
+     or r.duration_days is distinct from 30
      or r.proof_path is null
-     or r.proof_mime not in ('image/jpeg', 'image/png', 'image/webp', 'application/pdf')
+     or r.proof_mime is null or r.proof_mime not in ('image/jpeg', 'image/png', 'image/webp', 'application/pdf')
      or r.proof_size is null
      or r.proof_size <= 0
      or r.proof_size > 5242880
