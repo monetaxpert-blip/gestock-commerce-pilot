@@ -23,8 +23,8 @@ create index subscription_payment_reviews_request_idx
   on public.subscription_payment_reviews (request_id, reviewed_at desc);
 
 alter table public.subscription_payment_reviews enable row level security;
+revoke all on public.subscription_payment_reviews from public, anon, authenticated;
 grant select on public.subscription_payment_reviews to authenticated;
-revoke insert, update, delete, truncate, references, trigger on public.subscription_payment_reviews from anon, authenticated;
 grant all on public.subscription_payment_reviews to service_role;
 
 create policy "subscription_payment_reviews_admin_read"
@@ -52,7 +52,7 @@ begin
   if not public.is_gestock_admin() then
     raise exception 'Accès administrateur refusé.' using errcode = 'GS403';
   end if;
-  if _decision not in ('approved','rejected') then
+  if _decision is null or _decision not in ('approved','rejected') then
     raise exception 'Décision invalide.' using errcode = 'GS422';
   end if;
   if _decision = 'rejected' and (v_reason is null or char_length(v_reason) < 3 or char_length(v_reason) > 1000) then
@@ -183,3 +183,52 @@ $$;
 
 revoke execute on function public.review_subscription_payment_request(uuid,text,text) from public, anon;
 grant execute on function public.review_subscription_payment_request(uuid,text,text) to authenticated;
+
+
+-- Expose a bounded, admin-only read model for the immutable review history.
+create or replace function public.list_subscription_payment_reviews(_limit integer default 100)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_result jsonb;
+  v_limit integer := least(greatest(coalesce(_limit, 100), 1), 200);
+begin
+  if not public.is_gestock_admin() then
+    raise exception 'Accès administrateur refusé.' using errcode = 'GS403';
+  end if;
+
+  select coalesce(jsonb_agg(to_jsonb(history_row) order by history_row.reviewed_at desc), '[]'::jsonb)
+    into v_result
+  from (
+    select
+      review.id,
+      review.request_id,
+      review.shop_id,
+      shop.name as shop_name,
+      review.decision,
+      review.reviewed_at,
+      review.amount,
+      review.currency,
+      review.payment_method,
+      review.transaction_reference,
+      review.reason,
+      review.previous_plan,
+      review.previous_subscription_ends_at,
+      review.resulting_plan,
+      review.resulting_subscription_ends_at
+    from public.subscription_payment_reviews review
+    join public.shops shop on shop.id = review.shop_id
+    order by review.reviewed_at desc
+    limit v_limit
+  ) history_row;
+
+  return v_result;
+end;
+$$;
+
+revoke execute on function public.list_subscription_payment_reviews(integer) from public, anon;
+grant execute on function public.list_subscription_payment_reviews(integer) to authenticated;
