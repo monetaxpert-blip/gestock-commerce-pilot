@@ -1,0 +1,1 @@
+drop policy if exists subscription_proofs_insert_owner on storage.objects;

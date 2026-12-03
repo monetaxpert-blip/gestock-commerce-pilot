@@ -1108,32 +1108,68 @@ export type Database = {
       }
       subscription_requests: {
         Row: {
+          amount: number
           contact_phone: string
           created_at: string
+          currency: string
+          decided_at: string | null
+          decided_by: string | null
+          duration_days: number
           id: string
           message: string | null
+          payment_method: string | null
+          proof_mime: string | null
+          proof_path: string | null
+          proof_size: number | null
+          rejection_reason: string | null
           requested_by: string
           shop_id: string
           status: string
+          transaction_reference: string | null
+          updated_at: string
         }
         ComputedFields: never
         Insert: {
+          amount?: number
           contact_phone: string
           created_at?: string
+          currency?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          duration_days?: number
           id?: string
           message?: string | null
+          payment_method?: string | null
+          proof_mime?: string | null
+          proof_path?: string | null
+          proof_size?: number | null
+          rejection_reason?: string | null
           requested_by?: string
           shop_id: string
           status?: string
+          transaction_reference?: string | null
+          updated_at?: string
         }
         Update: {
+          amount?: number
           contact_phone?: string
           created_at?: string
+          currency?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          duration_days?: number
           id?: string
           message?: string | null
+          payment_method?: string | null
+          proof_mime?: string | null
+          proof_path?: string | null
+          proof_size?: number | null
+          rejection_reason?: string | null
           requested_by?: string
           shop_id?: string
           status?: string
+          transaction_reference?: string | null
+          updated_at?: string
         }
         Relationships: [
           {
@@ -1362,6 +1398,19 @@ export type Database = {
         }
         Returns: string
       }
+      create_subscription_payment_request: {
+        Args: {
+          _contact_phone: string
+          _method: string
+          _proof_mime: string
+          _proof_path: string
+          _proof_size: number
+          _reference: string
+          _request_id: string
+          _shop: string
+        }
+        Returns: string
+      }
       delete_product: {
         Args: { _product: string; _shop: string }
         Returns: undefined
@@ -1392,7 +1441,12 @@ export type Database = {
         Args: { _from: string; _shop: string; _to: string }
         Returns: Json
       }
+      is_gestock_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_shop_member: { Args: { _shop: string }; Returns: boolean }
+      list_subscription_payment_requests: {
+        Args: { _status?: string }
+        Returns: Json
+      }
       record_purchase: {
         Args: {
           _lines: Json
@@ -1414,6 +1468,10 @@ export type Database = {
           _shop: string
         }
         Returns: string
+      }
+      review_subscription_payment_request: {
+        Args: { _decision: string; _reason?: string; _request_id: string }
+        Returns: Json
       }
       set_order_status: {
         Args: { _order: string; _shop: string; _status: string }
