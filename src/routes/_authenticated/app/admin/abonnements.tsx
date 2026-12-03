@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { CheckCircle2, ExternalLink, RefreshCw, ShieldCheck, XCircle } from "lucide-react";
+import { CheckCircle2, ExternalLink, History, RefreshCw, ShieldCheck, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Badge, ErrorState, LoadingRows, PageHeader, Panel } from "@/components/app/kit";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { adminStatusQuery, adminSubscriptionRequestsQuery, openPrivateProof } from "@/lib/subscription-queries";
+import { adminStatusQuery, adminSubscriptionRequestsQuery, adminSubscriptionReviewsQuery, openPrivateProof } from "@/lib/subscription-queries";
 import { rpc } from "@/lib/rpc";
 import { money, dateTime } from "@/lib/format";
 import { paymentMethodLabel, requestStatusLabel, type ReviewResult } from "@/lib/subscription-payments";
@@ -26,6 +26,7 @@ function AdminSubscriptionsPage() {
   const [reasons, setReasons] = useState<Record<string, string>>({});
   const [opening, setOpening] = useState<string | null>(null);
   const requestsQuery = useQuery({ ...adminSubscriptionRequestsQuery(filter), enabled: isAdmin });
+  const historyQuery = useQuery({ ...adminSubscriptionReviewsQuery, enabled: isAdmin });
 
   const reviewMutation = useMutation({
     mutationFn: async (input: { id: string; decision: "approved" | "rejected"; reason?: string }) => {
@@ -42,6 +43,7 @@ function AdminSubscriptionsPage() {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["admin-subscription-requests"] }),
         queryClient.invalidateQueries({ queryKey: ["subscription-requests"] }),
+        queryClient.invalidateQueries({ queryKey: ["admin-subscription-reviews"] }),
         queryClient.invalidateQueries({ queryKey: ["shop"] }),
       ]);
       toast.success(result.status === "approved" ? "Paiement validé. Abonnement activé ou prolongé." : "Demande refusée.");
@@ -121,6 +123,60 @@ function AdminSubscriptionsPage() {
           ))}
         </div>
       )}
+
+      <Panel className="mt-5" title="Historique des décisions" description="Journal des validations et refus, avec les dates d’abonnement avant et après chaque décision.">
+        {historyQuery.isLoading ? (
+          <LoadingRows rows={3} />
+        ) : historyQuery.isError ? (
+          <ErrorState error={historyQuery.error} onRetry={() => void historyQuery.refetch()} />
+        ) : (historyQuery.data ?? []).length === 0 ? (
+          <p className="py-6 text-center text-sm text-muted-foreground">Aucune décision enregistrée pour le moment.</p>
+        ) : (
+          <div className="space-y-3">
+            {(historyQuery.data ?? []).map((entry) => (
+              <article key={entry.id} className="rounded-xl border border-border p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-semibold">{entry.shop_name}</h3>
+                      <Badge tone={entry.decision === "approved" ? "success" : "danger"}>
+                        {entry.decision === "approved" ? "Paiement validé" : "Demande refusée"}
+                      </Badge>
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">Décision du {dateTime(entry.reviewed_at)}</p>
+                  </div>
+                  <p className="font-semibold tabular-nums">{money(entry.amount)}</p>
+                </div>
+                <dl className="mt-3 grid gap-3 rounded-lg bg-muted/50 p-3 text-sm sm:grid-cols-2">
+                  <div>
+                    <dt className="text-muted-foreground">Référence · moyen</dt>
+                    <dd className="mt-1 break-all font-medium">{entry.transaction_reference || "Non renseignée"} · {paymentMethodLabel(entry.payment_method)}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground">Période avant décision</dt>
+                    <dd className="mt-1 font-medium">{entry.previous_plan === "active" ? "Abonnement actif" : entry.previous_plan === "trial" ? "Essai gratuit" : entry.previous_plan} · fin {entry.previous_subscription_ends_at ? dateTime(entry.previous_subscription_ends_at) : "non définie"}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground">Période après décision</dt>
+                    <dd className="mt-1 font-medium">{entry.resulting_plan === "active" ? "Abonnement actif" : entry.resulting_plan === "trial" ? "Essai gratuit" : entry.resulting_plan} · fin {entry.resulting_subscription_ends_at ? dateTime(entry.resulting_subscription_ends_at) : "non définie"}</dd>
+                  </div>
+                  {entry.reason && (
+                    <div>
+                      <dt className="text-muted-foreground">Motif</dt>
+                      <dd className="mt-1 font-medium text-destructive">{entry.reason}</dd>
+                    </div>
+                  )}
+                </dl>
+              </article>
+            ))}
+          </div>
+        )}
+        <div className="mt-3 flex justify-end">
+          <Button type="button" variant="outline" size="sm" onClick={() => void historyQuery.refetch()} disabled={historyQuery.isFetching}>
+            <History className="size-4" /> Actualiser l’historique
+          </Button>
+        </div>
+      </Panel>
     </>
   );
 }
