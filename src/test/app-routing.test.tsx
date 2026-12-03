@@ -11,6 +11,7 @@ const ROUTES = [
   "/onboarding",
   "/app",
   "/app/abonnement",
+  "/app/admin/abonnements",
   "/app/benefices",
   "/app/parametres",
   "/app/clients",
