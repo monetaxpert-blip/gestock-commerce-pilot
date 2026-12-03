@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   MAX_PROOF_SIZE,
   detectProofMime,
+  normalizePaymentRecipient,
   validateProofContent,
 } from "@/lib/subscription-payments";
 
@@ -42,5 +43,25 @@ describe("subscription payment proof validation", () => {
     const oversized = new Uint8Array(MAX_PROOF_SIZE + 1);
     oversized.set([0xff, 0xd8, 0xff]);
     expect(validateProofContent({ fileName: "receipt.jpg", declaredMime: "image/jpeg", size: oversized.length, bytes: oversized })).toMatchObject({ ok: false });
+  });
+});
+
+
+describe("subscription payment recipient configuration", () => {
+  it("normalizes a configured local or international phone number", () => {
+    expect(normalizePaymentRecipient(" +221 78 734 73 45 ")).toEqual({
+      value: "221787347345",
+      label: "+221 78 734 73 45",
+      configured: true,
+    });
+  });
+
+  it("blocks missing or invalid recipient numbers", () => {
+    expect(normalizePaymentRecipient(undefined)).toEqual({
+      value: "",
+      label: "À configurer",
+      configured: false,
+    });
+    expect(normalizePaymentRecipient("123")).toMatchObject({ configured: false, label: "À configurer" });
   });
 });
