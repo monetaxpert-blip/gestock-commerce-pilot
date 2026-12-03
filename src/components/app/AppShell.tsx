@@ -1,8 +1,8 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import {
-  BarChart3, Boxes, ClipboardList, CreditCard, LayoutDashboard, LogOut, Menu, Package, Settings, ShoppingCart, Store, Users, Wallet, type LucideIcon,
+  BarChart3, Boxes, ClipboardList, CreditCard, LayoutDashboard, LogOut, Menu, Package, Settings, ShoppingCart, Store, Users, Wallet, ShieldCheck, type LucideIcon,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Logo } from "@/components/brand/Logo";
@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useShop } from "@/lib/shop";
 import { cn } from "@/lib/utils";
 import { dateOnly } from "@/lib/format";
+import { adminStatusQuery } from "@/lib/subscription-queries";
 
 type NavItem = { to: string; label: string; icon: LucideIcon; exact?: boolean };
 
@@ -66,6 +67,10 @@ function NavLinks({ items, path, onNavigate }: { items: NavItem[]; path: string;
 
 function SidebarBody({ path, onNavigate }: { path: string; onNavigate?: (() => void) | undefined }) {
   const { shop, access } = useShop();
+  const adminQuery = useQuery(adminStatusQuery);
+  const accountItems: NavItem[] = adminQuery.data === true
+    ? [...ACCOUNT, { to: "/app/admin/abonnements", label: "Paiements", icon: ShieldCheck }]
+    : ACCOUNT;
   const qc = useQueryClient();
   const navigate = useNavigate();
   async function signOut() {
@@ -98,7 +103,7 @@ function SidebarBody({ path, onNavigate }: { path: string; onNavigate?: (() => v
       <nav className="flex-1 overflow-y-auto px-3" aria-label="Navigation principale">
         <NavLinks items={MAIN} path={path} onNavigate={onNavigate} />
         <p className="mb-2 mt-6 px-3 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-sidebar-muted/80">Compte</p>
-        <NavLinks items={ACCOUNT} path={path} onNavigate={onNavigate} />
+        <NavLinks items={accountItems} path={path} onNavigate={onNavigate} />
       </nav>
       <div className="border-t border-sidebar-border p-3">
         <button
