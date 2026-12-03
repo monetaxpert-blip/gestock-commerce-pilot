@@ -1,10 +1,21 @@
 export const SUBSCRIPTION_PRICE = 9900;
 export const SUBSCRIPTION_DURATION_DAYS = 30;
 export const SUBSCRIPTION_CURRENCY = "XOF";
-const configuredPaymentRecipient = (import.meta.env.VITE_PAYMENT_RECIPIENT ?? "").trim();
-export const PAYMENT_RECIPIENT = configuredPaymentRecipient.replace(/\D/g, "");
-export const PAYMENT_RECIPIENT_CONFIGURED = /^\d{8,15}$/.test(PAYMENT_RECIPIENT);
-export const PAYMENT_RECIPIENT_LABEL = PAYMENT_RECIPIENT_CONFIGURED ? configuredPaymentRecipient : "À configurer";
+export type PaymentRecipient = { value: string; label: string; configured: boolean };
+
+export function normalizePaymentRecipient(raw: string | undefined | null): PaymentRecipient {
+  const label = (raw ?? "").trim();
+  const value = label.replace(/\D/g, "");
+  const configured = /^\d{8,15}$/.test(value);
+  return { value, label: configured ? label : "À configurer", configured };
+}
+
+export function getPaymentRecipient(method: PaymentMethod): PaymentRecipient {
+  const raw = method === "wave"
+    ? import.meta.env.VITE_WAVE_PAYMENT_RECIPIENT
+    : import.meta.env.VITE_ORANGE_MONEY_PAYMENT_RECIPIENT;
+  return normalizePaymentRecipient(raw);
+}
 export const PROOF_BUCKET = "subscription-proofs";
 export const MAX_PROOF_SIZE = 5 * 1024 * 1024;
 
