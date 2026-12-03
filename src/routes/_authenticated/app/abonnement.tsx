@@ -23,9 +23,7 @@ import { openPrivateProof, subscriptionRequestsQuery } from "@/lib/subscription-
 import {
   MAX_PROOF_SIZE,
   PAYMENT_METHODS,
-  PAYMENT_RECIPIENT,
-  PAYMENT_RECIPIENT_LABEL,
-  PAYMENT_RECIPIENT_CONFIGURED,
+  getPaymentRecipient,
   SUBSCRIPTION_DURATION_DAYS,
   SUBSCRIPTION_PRICE,
   paymentMethodLabel,
@@ -59,6 +57,7 @@ function SubscriptionPage() {
   const [fileKey, setFileKey] = useState(0);
   const [openingPath, setOpeningPath] = useState<string | null>(null);
 
+  const recipient = getPaymentRecipient(method);
   const requests = requestsQuery.data ?? [];
   const pending = requests.find((request) => request.status === "pending");
   const latestRejected = requests.find((request) => request.status === "rejected");
@@ -67,7 +66,7 @@ function SubscriptionPage() {
 
   const submitMutation = useMutation({
     mutationFn: async () => {
-      if (!PAYMENT_RECIPIENT_CONFIGURED) throw new Error("Le numéro de réception n’est pas encore configuré. Aucun transfert ne doit être effectué pour le moment.");
+      if (!recipient.configured) throw new Error("Le numéro de réception n’est pas encore configuré. Aucun transfert ne doit être effectué pour le moment.");
       const cleanReference = reference.trim();
       if (cleanReference.length < 3 || cleanReference.length > 100) {
         throw new Error("La référence de transaction doit contenir entre 3 et 100 caractères.");
@@ -110,17 +109,17 @@ function SubscriptionPage() {
   });
 
   async function copyRecipient() {
-    if (!PAYMENT_RECIPIENT_CONFIGURED) {
+    if (!recipient.configured) {
       toast.error("Le numéro de réception n’est pas encore configuré.");
       return;
     }
     try {
-      await navigator.clipboard.writeText(PAYMENT_RECIPIENT);
+      await navigator.clipboard.writeText(recipient.value);
       setCopied(true);
       toast.success("Numéro de réception copié.");
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast.error(`Copie impossible. Notez le numéro ${PAYMENT_RECIPIENT_LABEL}.`);
+      toast.error(`Copie impossible. Notez le numéro ${recipient.label}.`);
     }
   }
 
@@ -149,15 +148,15 @@ function SubscriptionPage() {
               <span className="pb-1 text-sm text-muted-foreground">pour {SUBSCRIPTION_DURATION_DAYS} jours</span>
             </div>
             <div className="mt-5 rounded-xl border border-brand/30 bg-brand-soft p-4">
-              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Numéro de réception Wave et Orange Money</p>
+              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Numéro de réception {method === "wave" ? "Wave" : "Orange Money"}</p>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-                <span className="tnum font-mono text-xl font-semibold">{PAYMENT_RECIPIENT_LABEL}</span>
-                <Button type="button" variant="outline" size="sm" onClick={copyRecipient} disabled={!PAYMENT_RECIPIENT_CONFIGURED}>
+                <span className="tnum font-mono text-xl font-semibold">{recipient.label}</span>
+                <Button type="button" variant="outline" size="sm" onClick={copyRecipient} disabled={!recipient.configured}>
                   {copied ? <Check /> : <Copy />} {copied ? "Copié" : "Copier"}
                 </Button>
               </div>
             </div>
-            {PAYMENT_RECIPIENT_CONFIGURED ? (
+            {recipient.configured ? (
               <ol className="mt-5 space-y-3 text-sm">
                 <li className="flex gap-3"><span className="font-semibold text-brand-foreground">1.</span><span>Ouvrez vous-même Wave ou Orange Money sur votre téléphone.</span></li>
                 <li className="flex gap-3"><span className="font-semibold text-brand-foreground">2.</span><span>Choisissez le transfert d’argent vers le numéro indiqué ci-dessus.</span></li>
@@ -247,10 +246,10 @@ function SubscriptionPage() {
                   />
                   {proof && <p className="mt-1.5 text-xs text-muted-foreground">{proof.name}, {(proof.size / 1024 / 1024).toFixed(2).replace(".", ",")} Mo</p>}
                 </div>
-                <Button type="submit" className="w-full sm:w-auto" disabled={submitMutation.isPending || !PAYMENT_RECIPIENT_CONFIGURED}>
+                <Button type="submit" className="w-full sm:w-auto" disabled={submitMutation.isPending || !recipient.configured}>
                   <FileUp /> {submitMutation.isPending ? "Vérification et envoi…" : "Envoyer la demande"}
                 </Button>
-                <p className="text-xs text-muted-foreground">{PAYMENT_RECIPIENT_CONFIGURED ? "Ce bouton dépose une demande. Il ne valide pas le paiement et n’active pas l’abonnement." : "Le paiement sera disponible dès que le numéro de réception aura été configuré."}</p>
+                <p className="text-xs text-muted-foreground">{recipient.configured ? "Ce bouton dépose une demande. Il ne valide pas le paiement et n’active pas l’abonnement." : `Le numéro de réception ${method === "wave" ? "Wave" : "Orange Money"} doit être configuré avant le paiement.`}</p>
               </form>
             </>
           )}
