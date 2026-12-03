@@ -201,6 +201,7 @@ export interface FileRoutesByTo {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/subscription-proofs': typeof ApiSubscriptionProofsRoute
   '/app/abonnement': typeof AuthenticatedAppAbonnementRoute
+  '/app/admin/abonnements': typeof AuthenticatedAppAdminAbonnementsRoute
   '/app/benefices': typeof AuthenticatedAppBeneficesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/app': typeof AuthenticatedAppIndexRoute
@@ -278,6 +279,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/api/subscription-proofs'
     | '/app/abonnement'
+    | '/app/admin/abonnements'
     | '/app/benefices'
     | '/app/parametres'
     | '/app'
