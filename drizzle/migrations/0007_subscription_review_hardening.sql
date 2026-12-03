@@ -118,7 +118,7 @@ begin
   if r.amount <> 9900 or r.currency <> 'XOF' or r.duration_days <> 30 then
     raise exception 'Montant, devise ou durée de demande non conforme.' using errcode = 'GS422';
   end if;
-  if r.payment_method not in ('wave','orange_money')
+  if r.payment_method is null or r.payment_method not in ('wave','orange_money')
      or nullif(btrim(coalesce(r.transaction_reference,'')),'') is null
      or r.proof_path is null
      or not exists (
