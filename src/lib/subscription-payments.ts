@@ -1,8 +1,10 @@
 export const SUBSCRIPTION_PRICE = 9900;
 export const SUBSCRIPTION_DURATION_DAYS = 30;
 export const SUBSCRIPTION_CURRENCY = "XOF";
-export const PAYMENT_RECIPIENT = "787347345";
-export const PAYMENT_RECIPIENT_LABEL = "78 734 73 45";
+const configuredPaymentRecipient = (import.meta.env.VITE_PAYMENT_RECIPIENT ?? "").trim();
+export const PAYMENT_RECIPIENT = configuredPaymentRecipient.replace(/\\D/g, "");
+export const PAYMENT_RECIPIENT_CONFIGURED = /^\\d{8,15}$/.test(PAYMENT_RECIPIENT);
+export const PAYMENT_RECIPIENT_LABEL = PAYMENT_RECIPIENT_CONFIGURED ? configuredPaymentRecipient : "À configurer";
 export const PROOF_BUCKET = "subscription-proofs";
 export const MAX_PROOF_SIZE = 5 * 1024 * 1024;
 
