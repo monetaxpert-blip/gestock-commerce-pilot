@@ -19,7 +19,7 @@ const filters: { value: Filter; label: string }[] = [
   { value: "rejected", label: "Refusées" },
 ];
 
-export function SubscriptionAdminPanel() {
+export function SubscriptionAdminPanel({ showDenied = false }: { showDenied?: boolean }) {
   const queryClient = useQueryClient();
   const adminQuery = useQuery(adminStatusQuery);
   const [filter, setFilter] = useState<Filter>("pending");
@@ -52,8 +52,9 @@ export function SubscriptionAdminPanel() {
     onError: (error) => toast.error(error instanceof Error ? error.message : "La décision n’a pas pu être enregistrée."),
   });
 
-  if (adminQuery.isLoading) return null;
-  if (adminQuery.data !== true) return null;
+  if (adminQuery.isLoading) return showDenied ? <Panel title="Vérification des droits"><LoadingRows rows={2} /></Panel> : null;
+  if (adminQuery.isError) return showDenied ? <ErrorState error={adminQuery.error} /> : null;
+  if (adminQuery.data !== true) return showDenied ? <Panel title="Accès réservé"><p className="text-sm text-muted-foreground">Cette interface est réservée au compte administrateur GESTOCK autorisé. Connectez-vous avec l’adresse administrateur vérifiée.</p></Panel> : null;
 
   const requests = requestsQuery.data ?? [];
 
