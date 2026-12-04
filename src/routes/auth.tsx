@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/brand/Logo";
-import { GoogleButton } from "@/components/app/GoogleButton";
 import { friendlyError } from "@/lib/rpc";
 import { zodErrors, type FormErrors } from "@/lib/validation";
 
@@ -213,19 +212,6 @@ function AuthPage() {
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand-soft px-3 py-1.5 text-xs font-medium text-brand-foreground"><span className="size-1.5 rounded-full bg-brand" /> Votre commerce, mieux organisé</div>
               <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{titles[mode].h}</h1>
               <p className="mt-2 text-sm text-muted-foreground">{titles[mode].p}</p>
-
-              {mode !== "forgot" && (
-                <div className="mt-7 space-y-5">
-                  <div className="grid gap-2">
-                    <GoogleButton />
-                  </div>
-                  <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                    <span className="h-px flex-1 bg-border" />
-                    ou avec vos identifiants
-                    <span className="h-px flex-1 bg-border" />
-                  </div>
-                </div>
-              )}
 
               <form onSubmit={onSubmit} className="mt-5 space-y-4" noValidate>
                 {mode === "signup" && (
