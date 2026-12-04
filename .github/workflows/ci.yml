@@ -32,6 +32,9 @@ jobs:
       - name: Run tests
         run: bun run test
 
+      - name: Run lint
+        run: bun run lint
+
       - name: Type-check TypeScript
         run: bunx tsc --noEmit
 
