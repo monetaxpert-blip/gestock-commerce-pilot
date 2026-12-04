@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { normalizePaymentRecipient, type PaymentMethod } from "@/lib/subscription-payments";
+import { normalizePaymentRecipient } from "@/lib/subscription-payments";
 
 function json(body: Record<string, unknown>, status = 200): Response {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store, private" } });
