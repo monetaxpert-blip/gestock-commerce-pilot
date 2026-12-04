@@ -23,7 +23,7 @@ import { openPrivateProof, subscriptionRequestsQuery } from "@/lib/subscription-
 import {
   MAX_PROOF_SIZE,
   PAYMENT_METHODS,
-  getPaymentRecipient,
+  normalizePaymentRecipient,
   SUBSCRIPTION_DURATION_DAYS,
   SUBSCRIPTION_PRICE,
   paymentMethodLabel,
@@ -57,7 +57,24 @@ function SubscriptionPage() {
   const [fileKey, setFileKey] = useState(0);
   const [openingPath, setOpeningPath] = useState<string | null>(null);
 
-  const recipient = getPaymentRecipient(method);
+  const recipientQuery = useQuery({
+    queryKey: ["subscription-payment-recipient", method],
+    queryFn: async () => {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const token = sessionData.session?.access_token;
+      if (!token) throw new Error("Votre session a expiré. Reconnectez-vous.");
+      const response = await fetch(`/api/subscription-payment-recipient?method=${method}`, {
+        headers: { Authorization: `Bearer ${token}` },
+        cache: "no-store",
+      });
+      const result = (await response.json().catch(() => null)) as { recipient?: { value: string; label: string; configured: boolean }; error?: string } | null;
+      if (!response.ok || !result?.recipient) throw new Error(result?.error || "Impossible de charger le numéro de réception.");
+      return result.recipient;
+    },
+    staleTime: 60_000,
+    retry: 1,
+  });
+  const recipient = recipientQuery.data ?? normalizePaymentRecipient(undefined);
   const requests = requestsQuery.data ?? [];
   const pending = requests.find((request) => request.status === "pending");
   const latestRejected = requests.find((request) => request.status === "rejected");
