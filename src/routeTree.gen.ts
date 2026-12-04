@@ -208,6 +208,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/subscription-proofs': typeof ApiSubscriptionProofsRoute
+  '/api/subscription-payment-recipient': typeof ApiSubscriptionPaymentRecipientRoute
   '/app/abonnement': typeof AuthenticatedAppAbonnementRoute
   '/app/benefices': typeof AuthenticatedAppBeneficesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
