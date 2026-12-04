@@ -163,3 +163,13 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+
+## Configuration des paiements d'abonnement
+
+Les numéros de réception doivent être configurés séparément dans les variables d'environnement Vercel :
+
+- `VITE_WAVE_PAYMENT_RECIPIENT` : numéro bénéficiaire Wave.
+- `VITE_ORANGE_MONEY_PAYMENT_RECIPIENT` : numéro bénéficiaire Orange Money.
+
+Renseigner uniquement les numéros réellement détenus et vérifiés par l'administrateur. Les espaces et le signe `+` sont acceptés à l'affichage ; le code normalise le numéro pour la copie. Chaque numéro doit contenir entre 8 et 15 chiffres. Si une variable est absente ou invalide, l'interface bloque le dépôt de demande pour le moyen concerné et indique de ne pas effectuer de transfert. Configurer les variables dans les environnements Vercel Preview et Production avant d'ouvrir les paiements aux commerçants.

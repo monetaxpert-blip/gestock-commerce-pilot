@@ -1,8 +1,21 @@
 export const SUBSCRIPTION_PRICE = 9900;
 export const SUBSCRIPTION_DURATION_DAYS = 30;
 export const SUBSCRIPTION_CURRENCY = "XOF";
-export const PAYMENT_RECIPIENT = "787347345";
-export const PAYMENT_RECIPIENT_LABEL = "78 734 73 45";
+export type PaymentRecipient = { value: string; label: string; configured: boolean };
+
+export function normalizePaymentRecipient(raw: string | undefined | null): PaymentRecipient {
+  const label = (raw ?? "").trim();
+  const value = label.replace(/\D/g, "");
+  const configured = /^\d{8,15}$/.test(value);
+  return { value, label: configured ? label : "À configurer", configured };
+}
+
+export function getPaymentRecipient(method: PaymentMethod): PaymentRecipient {
+  const raw = method === "wave"
+    ? import.meta.env["VITE_WAVE_PAYMENT_RECIPIENT"]
+    : import.meta.env["VITE_ORANGE_MONEY_PAYMENT_RECIPIENT"];
+  return normalizePaymentRecipient(raw);
+}
 export const PROOF_BUCKET = "subscription-proofs";
 export const MAX_PROOF_SIZE = 5 * 1024 * 1024;
 
@@ -114,3 +127,22 @@ export function validateProofContent(input: {
   if (!extension) return { ok: false, error: "L’extension du fichier ne correspond pas à son contenu." };
   return { ok: true, mime, extension };
 }
+
+
+export type SubscriptionReviewHistoryEntry = {
+  id: string;
+  request_id: string;
+  shop_id: string;
+  shop_name: string;
+  decision: "approved" | "rejected";
+  reviewed_at: string;
+  amount: number;
+  currency: string;
+  payment_method: PaymentMethod | null;
+  transaction_reference: string | null;
+  reason: string | null;
+  previous_plan: string;
+  previous_subscription_ends_at: string | null;
+  resulting_plan: string;
+  resulting_subscription_ends_at: string | null;
+};
