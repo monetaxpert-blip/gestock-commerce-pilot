@@ -10,12 +10,6 @@ export function normalizePaymentRecipient(raw: string | undefined | null): Payme
   return { value, label: configured ? label : "À configurer", configured };
 }
 
-export function getPaymentRecipient(method: PaymentMethod): PaymentRecipient {
-  const raw = method === "wave"
-    ? import.meta.env["VITE_WAVE_PAYMENT_RECIPIENT"]
-    : import.meta.env["VITE_ORANGE_MONEY_PAYMENT_RECIPIENT"];
-  return normalizePaymentRecipient(raw);
-}
 export const PROOF_BUCKET = "subscription-proofs";
 export const MAX_PROOF_SIZE = 5 * 1024 * 1024;
 

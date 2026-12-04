@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Tests, lint and production build
+    name: Tests, type-check and production build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
