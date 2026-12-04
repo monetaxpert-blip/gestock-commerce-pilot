@@ -18,9 +18,9 @@ import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authentic
 import { Route as ApiSubscriptionProofsRouteImport } from './routes/api/subscription-proofs'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app/index'
 import { Route as AuthenticatedAppAbonnementRouteImport } from './routes/_authenticated/app/abonnement'
-import { Route as AuthenticatedAppAdminAbonnementsRouteImport } from './routes/_authenticated/app/admin/abonnements'
 import { Route as AuthenticatedAppBeneficesRouteImport } from './routes/_authenticated/app/benefices'
 import { Route as AuthenticatedAppParametresRouteImport } from './routes/_authenticated/app/parametres'
+import { Route as AuthenticatedAppAdminAbonnementsRouteImport } from './routes/_authenticated/app/admin/abonnements'
 import { Route as AuthenticatedAppClientsIndexRouteImport } from './routes/_authenticated/app/clients/index'
 import { Route as AuthenticatedAppCommandesIndexRouteImport } from './routes/_authenticated/app/commandes/index'
 import { Route as AuthenticatedAppCommandesIdRouteImport } from './routes/_authenticated/app/commandes/$id'
@@ -79,11 +79,6 @@ const AuthenticatedAppAbonnementRoute =
     path: '/abonnement',
     getParentRoute: () => AuthenticatedAppRouteRoute,
   } as any)
-const AuthenticatedAppAdminAbonnementsRoute = AuthenticatedAppAdminAbonnementsRouteImport.update({
-  id: '/admin/abonnements',
-  path: '/admin/abonnements',
-  getParentRoute: () => AuthenticatedAppRouteRoute,
-} as any)
 const AuthenticatedAppBeneficesRoute =
   AuthenticatedAppBeneficesRouteImport.update({
     id: '/benefices',
@@ -94,6 +89,12 @@ const AuthenticatedAppParametresRoute =
   AuthenticatedAppParametresRouteImport.update({
     id: '/parametres',
     path: '/parametres',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
+const AuthenticatedAppAdminAbonnementsRoute =
+  AuthenticatedAppAdminAbonnementsRouteImport.update({
+    id: '/admin/abonnements',
+    path: '/admin/abonnements',
     getParentRoute: () => AuthenticatedAppRouteRoute,
   } as any)
 const AuthenticatedAppClientsIndexRoute =
@@ -177,10 +178,10 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/subscription-proofs': typeof ApiSubscriptionProofsRoute
   '/app/abonnement': typeof AuthenticatedAppAbonnementRoute
-  '/app/admin/abonnements': typeof AuthenticatedAppAdminAbonnementsRoute
   '/app/benefices': typeof AuthenticatedAppBeneficesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/app/': typeof AuthenticatedAppIndexRoute
+  '/app/admin/abonnements': typeof AuthenticatedAppAdminAbonnementsRoute
   '/app/commandes/$id': typeof AuthenticatedAppCommandesIdRoute
   '/app/commandes/nouveau': typeof AuthenticatedAppCommandesNouveauRoute
   '/app/produits/$id': typeof AuthenticatedAppProduitsIdRoute
@@ -201,10 +202,10 @@ export interface FileRoutesByTo {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/subscription-proofs': typeof ApiSubscriptionProofsRoute
   '/app/abonnement': typeof AuthenticatedAppAbonnementRoute
-  '/app/admin/abonnements': typeof AuthenticatedAppAdminAbonnementsRoute
   '/app/benefices': typeof AuthenticatedAppBeneficesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/app': typeof AuthenticatedAppIndexRoute
+  '/app/admin/abonnements': typeof AuthenticatedAppAdminAbonnementsRoute
   '/app/commandes/$id': typeof AuthenticatedAppCommandesIdRoute
   '/app/commandes/nouveau': typeof AuthenticatedAppCommandesNouveauRoute
   '/app/produits/$id': typeof AuthenticatedAppProduitsIdRoute
@@ -228,10 +229,10 @@ export interface FileRoutesById {
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/subscription-proofs': typeof ApiSubscriptionProofsRoute
   '/_authenticated/app/abonnement': typeof AuthenticatedAppAbonnementRoute
-  '/_authenticated/app/admin/abonnements': typeof AuthenticatedAppAdminAbonnementsRoute
   '/_authenticated/app/benefices': typeof AuthenticatedAppBeneficesRoute
   '/_authenticated/app/parametres': typeof AuthenticatedAppParametresRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
+  '/_authenticated/app/admin/abonnements': typeof AuthenticatedAppAdminAbonnementsRoute
   '/_authenticated/app/commandes/$id': typeof AuthenticatedAppCommandesIdRoute
   '/_authenticated/app/commandes/nouveau': typeof AuthenticatedAppCommandesNouveauRoute
   '/_authenticated/app/produits/$id': typeof AuthenticatedAppProduitsIdRoute
@@ -255,10 +256,10 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/api/subscription-proofs'
     | '/app/abonnement'
-    | '/app/admin/abonnements'
     | '/app/benefices'
     | '/app/parametres'
     | '/app/'
+    | '/app/admin/abonnements'
     | '/app/commandes/$id'
     | '/app/commandes/nouveau'
     | '/app/produits/$id'
@@ -279,10 +280,10 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/api/subscription-proofs'
     | '/app/abonnement'
-    | '/app/admin/abonnements'
     | '/app/benefices'
     | '/app/parametres'
     | '/app'
+    | '/app/admin/abonnements'
     | '/app/commandes/$id'
     | '/app/commandes/nouveau'
     | '/app/produits/$id'
@@ -305,10 +306,10 @@ export interface FileRouteTypes {
     | '/_authenticated/onboarding'
     | '/api/subscription-proofs'
     | '/_authenticated/app/abonnement'
-    | '/_authenticated/app/admin/abonnements'
     | '/_authenticated/app/benefices'
     | '/_authenticated/app/parametres'
     | '/_authenticated/app/'
+    | '/_authenticated/app/admin/abonnements'
     | '/_authenticated/app/commandes/$id'
     | '/_authenticated/app/commandes/nouveau'
     | '/_authenticated/app/produits/$id'
@@ -389,13 +390,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppIndexRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
-    '/_authenticated/app/admin/abonnements': {
-      id: '/_authenticated/app/admin/abonnements'
-      path: '/admin/abonnements'
-      fullPath: '/app/admin/abonnements'
-      preLoaderRoute: typeof AuthenticatedAppAdminAbonnementsRouteImport
-      parentRoute: typeof AuthenticatedAppRouteRoute
-    }
     '/_authenticated/app/abonnement': {
       id: '/_authenticated/app/abonnement'
       path: '/abonnement'
@@ -415,6 +409,13 @@ declare module '@tanstack/react-router' {
       path: '/parametres'
       fullPath: '/app/parametres'
       preLoaderRoute: typeof AuthenticatedAppParametresRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/admin/abonnements': {
+      id: '/_authenticated/app/admin/abonnements'
+      path: '/admin/abonnements'
+      fullPath: '/app/admin/abonnements'
+      preLoaderRoute: typeof AuthenticatedAppAdminAbonnementsRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
     '/_authenticated/app/clients/': {
@@ -506,10 +507,10 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAppRouteRouteChildren {
   AuthenticatedAppAbonnementRoute: typeof AuthenticatedAppAbonnementRoute
-  AuthenticatedAppAdminAbonnementsRoute: typeof AuthenticatedAppAdminAbonnementsRoute
   AuthenticatedAppBeneficesRoute: typeof AuthenticatedAppBeneficesRoute
   AuthenticatedAppParametresRoute: typeof AuthenticatedAppParametresRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
+  AuthenticatedAppAdminAbonnementsRoute: typeof AuthenticatedAppAdminAbonnementsRoute
   AuthenticatedAppCommandesIdRoute: typeof AuthenticatedAppCommandesIdRoute
   AuthenticatedAppCommandesNouveauRoute: typeof AuthenticatedAppCommandesNouveauRoute
   AuthenticatedAppProduitsIdRoute: typeof AuthenticatedAppProduitsIdRoute
@@ -526,10 +527,10 @@ interface AuthenticatedAppRouteRouteChildren {
 
 const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
   AuthenticatedAppAbonnementRoute: AuthenticatedAppAbonnementRoute,
-  AuthenticatedAppAdminAbonnementsRoute: AuthenticatedAppAdminAbonnementsRoute,
   AuthenticatedAppBeneficesRoute: AuthenticatedAppBeneficesRoute,
   AuthenticatedAppParametresRoute: AuthenticatedAppParametresRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
+  AuthenticatedAppAdminAbonnementsRoute: AuthenticatedAppAdminAbonnementsRoute,
   AuthenticatedAppCommandesIdRoute: AuthenticatedAppCommandesIdRoute,
   AuthenticatedAppCommandesNouveauRoute: AuthenticatedAppCommandesNouveauRoute,
   AuthenticatedAppProduitsIdRoute: AuthenticatedAppProduitsIdRoute,

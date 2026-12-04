@@ -1106,6 +1106,76 @@ export type Database = {
           },
         ]
       }
+      subscription_payment_reviews: {
+        Row: {
+          amount: number
+          currency: string
+          decision: string
+          id: string
+          payment_method: string | null
+          previous_plan: string
+          previous_subscription_ends_at: string | null
+          reason: string | null
+          request_id: string
+          resulting_plan: string
+          resulting_subscription_ends_at: string | null
+          reviewed_at: string
+          reviewed_by: string
+          shop_id: string
+          transaction_reference: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          currency: string
+          decision: string
+          id?: string
+          payment_method?: string | null
+          previous_plan: string
+          previous_subscription_ends_at?: string | null
+          reason?: string | null
+          request_id: string
+          resulting_plan: string
+          resulting_subscription_ends_at?: string | null
+          reviewed_at?: string
+          reviewed_by: string
+          shop_id: string
+          transaction_reference?: string | null
+        }
+        Update: {
+          amount?: number
+          currency?: string
+          decision?: string
+          id?: string
+          payment_method?: string | null
+          previous_plan?: string
+          previous_subscription_ends_at?: string | null
+          reason?: string | null
+          request_id?: string
+          resulting_plan?: string
+          resulting_subscription_ends_at?: string | null
+          reviewed_at?: string
+          reviewed_by?: string
+          shop_id?: string
+          transaction_reference?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscription_payment_reviews_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "subscription_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscription_payment_reviews_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "shops"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subscription_requests: {
         Row: {
           amount: number
@@ -1445,6 +1515,10 @@ export type Database = {
       is_shop_member: { Args: { _shop: string }; Returns: boolean }
       list_subscription_payment_requests: {
         Args: { _status?: string }
+        Returns: Json
+      }
+      list_subscription_payment_reviews: {
+        Args: { _limit?: number }
         Returns: Json
       }
       record_purchase: {
