@@ -184,8 +184,6 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/subscription-proofs': typeof ApiSubscriptionProofsRoute
   '/api/subscription-payment-recipient': typeof ApiSubscriptionPaymentRecipientRoute
-  '/api/subscription-payment-recipient': typeof ApiSubscriptionPaymentRecipientRoute
-  '/api/subscription-payment-recipient': typeof ApiSubscriptionPaymentRecipientRoute
   '/app/abonnement': typeof AuthenticatedAppAbonnementRoute
   '/app/benefices': typeof AuthenticatedAppBeneficesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
@@ -237,6 +235,7 @@ export interface FileRoutesById {
   '/_authenticated/app': typeof AuthenticatedAppRouteRouteWithChildren
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/subscription-proofs': typeof ApiSubscriptionProofsRoute
+  '/api/subscription-payment-recipient': typeof ApiSubscriptionPaymentRecipientRoute
   '/_authenticated/app/abonnement': typeof AuthenticatedAppAbonnementRoute
   '/_authenticated/app/benefices': typeof AuthenticatedAppBeneficesRoute
   '/_authenticated/app/parametres': typeof AuthenticatedAppParametresRoute
