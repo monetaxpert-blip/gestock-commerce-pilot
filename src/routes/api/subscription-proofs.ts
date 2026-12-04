@@ -6,6 +6,7 @@ import {
   MAX_PROOF_SIZE,
   PROOF_BUCKET,
   validateProofContent,
+  normalizePaymentRecipient,
 } from "@/lib/subscription-payments";
 
 const fieldsSchema = z.object({
@@ -67,6 +68,14 @@ export const Route = createFileRoute("/api/subscription-proofs")({
             contactPhone: form.get("contactPhone") || undefined,
           });
           if (!parsed.success) return json({ error: "Vérifiez la boutique, le moyen de paiement et la référence de transaction." }, 422);
+
+          // Enforce recipient configuration on the server too; the browser is not a security boundary.
+          const rawRecipient = parsed.data.method === "wave"
+            ? process.env["WAVE_PAYMENT_RECIPIENT"]
+            : process.env["ORANGE_MONEY_PAYMENT_RECIPIENT"];
+          if (!normalizePaymentRecipient(rawRecipient).configured) {
+            return json({ error: "Ce moyen de paiement n’est pas encore configuré. N’effectuez aucun transfert pour le moment." }, 503);
+          }
 
           const proof = form.get("proof");
           if (!(proof instanceof File)) return json({ error: "Ajoutez une preuve de paiement." }, 422);
