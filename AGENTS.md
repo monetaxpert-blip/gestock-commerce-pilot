@@ -29,4 +29,4 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Keep the Lovable-managed `.env` tracked in Git: it holds only the public URL and publishable key, and preview, published and Vercel builds bake `VITE_SUPABASE_*` from it. Never add secrets to it.
+- Keep the Lovable-managed `.env` tracked in Git: it holds only the public URL and publishable key, and preview, published and Vercel builds bake `VITE_SUPABASE_*` from it. Never add secrets to it; removing it breaks every build with "Missing Supabase environment variable(s)".
