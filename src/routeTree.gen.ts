@@ -15,8 +15,8 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAppRouteRouteImport } from './routes/_authenticated/app/route'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
-import { Route as ApiSubscriptionProofsRouteImport } from './routes/api/subscription-proofs'
 import { Route as ApiSubscriptionPaymentRecipientRouteImport } from './routes/api/subscription-payment-recipient'
+import { Route as ApiSubscriptionProofsRouteImport } from './routes/api/subscription-proofs'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app/index'
 import { Route as AuthenticatedAppAbonnementRouteImport } from './routes/_authenticated/app/abonnement'
 import { Route as AuthenticatedAppBeneficesRouteImport } from './routes/_authenticated/app/benefices'
@@ -64,14 +64,15 @@ const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   path: '/onboarding',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiSubscriptionPaymentRecipientRoute =
+  ApiSubscriptionPaymentRecipientRouteImport.update({
+    id: '/api/subscription-payment-recipient',
+    path: '/api/subscription-payment-recipient',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiSubscriptionProofsRoute = ApiSubscriptionProofsRouteImport.update({
   id: '/api/subscription-proofs',
   path: '/api/subscription-proofs',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSubscriptionPaymentRecipientRoute = ApiSubscriptionPaymentRecipientRouteImport.update({
-  id: '/api/subscription-payment-recipient',
-  path: '/api/subscription-payment-recipient',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAppIndexRoute = AuthenticatedAppIndexRouteImport.update({
@@ -182,8 +183,8 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/app': typeof AuthenticatedAppRouteRouteWithChildren
   '/onboarding': typeof AuthenticatedOnboardingRoute
-  '/api/subscription-proofs': typeof ApiSubscriptionProofsRoute
   '/api/subscription-payment-recipient': typeof ApiSubscriptionPaymentRecipientRoute
+  '/api/subscription-proofs': typeof ApiSubscriptionProofsRoute
   '/app/abonnement': typeof AuthenticatedAppAbonnementRoute
   '/app/benefices': typeof AuthenticatedAppBeneficesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
@@ -207,8 +208,8 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
-  '/api/subscription-proofs': typeof ApiSubscriptionProofsRoute
   '/api/subscription-payment-recipient': typeof ApiSubscriptionPaymentRecipientRoute
+  '/api/subscription-proofs': typeof ApiSubscriptionProofsRoute
   '/app/abonnement': typeof AuthenticatedAppAbonnementRoute
   '/app/benefices': typeof AuthenticatedAppBeneficesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
@@ -235,8 +236,8 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/app': typeof AuthenticatedAppRouteRouteWithChildren
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
-  '/api/subscription-proofs': typeof ApiSubscriptionProofsRoute
   '/api/subscription-payment-recipient': typeof ApiSubscriptionPaymentRecipientRoute
+  '/api/subscription-proofs': typeof ApiSubscriptionProofsRoute
   '/_authenticated/app/abonnement': typeof AuthenticatedAppAbonnementRoute
   '/_authenticated/app/benefices': typeof AuthenticatedAppBeneficesRoute
   '/_authenticated/app/parametres': typeof AuthenticatedAppParametresRoute
@@ -263,6 +264,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/app'
     | '/onboarding'
+    | '/api/subscription-payment-recipient'
     | '/api/subscription-proofs'
     | '/app/abonnement'
     | '/app/benefices'
@@ -287,6 +289,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/onboarding'
+    | '/api/subscription-payment-recipient'
     | '/api/subscription-proofs'
     | '/app/abonnement'
     | '/app/benefices'
@@ -313,6 +316,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/_authenticated/app'
     | '/_authenticated/onboarding'
+    | '/api/subscription-payment-recipient'
     | '/api/subscription-proofs'
     | '/_authenticated/app/abonnement'
     | '/_authenticated/app/benefices'
@@ -338,8 +342,8 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
-  ApiSubscriptionProofsRoute: typeof ApiSubscriptionProofsRoute
   ApiSubscriptionPaymentRecipientRoute: typeof ApiSubscriptionPaymentRecipientRoute
+  ApiSubscriptionProofsRoute: typeof ApiSubscriptionProofsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -386,18 +390,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/api/subscription-proofs': {
-      id: '/api/subscription-proofs'
-      path: '/api/subscription-proofs'
-      fullPath: '/api/subscription-proofs'
-      preLoaderRoute: typeof ApiSubscriptionProofsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/subscription-payment-recipient': {
       id: '/api/subscription-payment-recipient'
       path: '/api/subscription-payment-recipient'
       fullPath: '/api/subscription-payment-recipient'
       preLoaderRoute: typeof ApiSubscriptionPaymentRecipientRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/subscription-proofs': {
+      id: '/api/subscription-proofs'
+      path: '/api/subscription-proofs'
+      fullPath: '/api/subscription-proofs'
+      preLoaderRoute: typeof ApiSubscriptionProofsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/app/': {
@@ -586,8 +590,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,
-  ApiSubscriptionProofsRoute: ApiSubscriptionProofsRoute,
   ApiSubscriptionPaymentRecipientRoute: ApiSubscriptionPaymentRecipientRoute,
+  ApiSubscriptionProofsRoute: ApiSubscriptionProofsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
