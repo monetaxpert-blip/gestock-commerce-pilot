@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader, Panel, StatCard, Badge, ErrorState, LoadingRows } from "@/components/app/kit";
+import { SubscriptionAdminPanel } from "@/components/app/SubscriptionAdminPanel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -146,6 +147,8 @@ function SubscriptionPage() {
         title="Abonnement"
         description="Consultez votre accès, envoyez une preuve de transfert et suivez chaque décision de validation."
       />
+
+      <SubscriptionAdminPanel />
 
       <div className="mb-5 grid gap-3 sm:grid-cols-2">
         <StatCard label="Formule actuelle" value={plan} icon={CreditCard} tone="brand" hint={access.writable ? "Modifications autorisées" : "Espace en lecture seule"} />
