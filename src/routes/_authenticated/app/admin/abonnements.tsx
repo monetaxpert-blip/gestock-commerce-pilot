@@ -6,13 +6,23 @@ import { toast } from "sonner";
 import { Badge, ErrorState, LoadingRows, PageHeader, Panel } from "@/components/app/kit";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { adminStatusQuery, adminSubscriptionRequestsQuery, adminSubscriptionReviewsQuery, openPrivateProof } from "@/lib/subscription-queries";
 import { rpc } from "@/lib/rpc";
 import { money, dateTime } from "@/lib/format";
 import { paymentMethodLabel, requestStatusLabel, type ReviewResult } from "@/lib/subscription-payments";
 
 export const Route = createFileRoute("/_authenticated/app/admin/abonnements")({
-  head: () => ({ meta: [{ title: "Administration des abonnements | GESTOCK" }] }),
+  head: () => ({
+    meta: [
+      { title: "Abonnements admin | GESTOCK" },
+      { name: "description", content: "Vérifiez les paiements manuels et l’historique des décisions d’abonnement GESTOCK." },
+      { property: "og:title", content: "Abonnements admin | GESTOCK" },
+      { property: "og:description", content: "Validation et refus confirmés des demandes de paiement Wave et Orange Money." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: AdminSubscriptionsPage,
 });
 
@@ -25,6 +35,7 @@ function AdminSubscriptionsPage() {
   const [filter, setFilter] = useState<Filter>("pending");
   const [reasons, setReasons] = useState<Record<string, string>>({});
   const [opening, setOpening] = useState<string | null>(null);
+  const [confirmation, setConfirmation] = useState<{ id: string; shopName: string; amount: number; decision: "approved" | "rejected"; reason?: string } | null>(null);
   const requestsQuery = useQuery({ ...adminSubscriptionRequestsQuery(filter), enabled: isAdmin });
   const historyQuery = useQuery({ ...adminSubscriptionReviewsQuery, enabled: isAdmin });
 
@@ -47,6 +58,7 @@ function AdminSubscriptionsPage() {
         queryClient.invalidateQueries({ queryKey: ["shop"] }),
       ]);
       toast.success(result.status === "approved" ? "Paiement validé. Abonnement activé ou prolongé." : "Demande refusée.");
+      setConfirmation(null);
     },
     onError: (error) => toast.error(error instanceof Error ? error.message : "La décision n'a pas pu être enregistrée."),
   });
@@ -60,6 +72,15 @@ function AdminSubscriptionsPage() {
     } finally {
       setOpening(null);
     }
+  }
+
+  function askReview(request: { id: string; shop_name: string; amount: number }, decision: "approved" | "rejected") {
+    const reason = reasons[request.id]?.trim() ?? "";
+    if (decision === "rejected" && reason.length < 3) {
+      toast.error("Indiquez un motif de refus d'au moins 3 caractères.");
+      return;
+    }
+    setConfirmation({ id: request.id, shopName: request.shop_name, amount: request.amount, decision, ...(decision === "rejected" ? { reason } : {}) });
   }
 
   if (adminQuery.isLoading) {
@@ -113,8 +134,8 @@ function AdminSubscriptionsPage() {
                 <div className="mt-5 space-y-3 border-t border-border pt-4">
                   <div><label htmlFor={`reject-${request.id}`} className="mb-1.5 block text-sm font-medium">Motif de refus (obligatoire uniquement en cas de refus)</label><Textarea id={`reject-${request.id}`} rows={2} maxLength={1000} placeholder="Ex. Référence introuvable ou montant incorrect…" value={reasons[request.id] ?? ""} onChange={(event) => setReasons((current) => ({ ...current, [request.id]: event.target.value }))} /></div>
                   <div className="flex flex-wrap gap-2">
-                    <Button type="button" onClick={() => reviewMutation.mutate({ id: request.id, decision: "approved" })} disabled={reviewMutation.isPending}><CheckCircle2 className="size-4" />Valider le paiement</Button>
-                    <Button type="button" variant="outline" className="border-destructive/40 text-destructive hover:bg-destructive/10" onClick={() => reviewMutation.mutate({ id: request.id, decision: "rejected", reason: reasons[request.id] ?? "" })} disabled={reviewMutation.isPending}><XCircle className="size-4" />Refuser la demande</Button>
+                    <Button type="button" onClick={() => askReview(request, "approved")} disabled={reviewMutation.isPending}><CheckCircle2 className="size-4" />Valider le paiement</Button>
+                    <Button type="button" variant="outline" className="border-destructive/40 text-destructive hover:bg-destructive/10" onClick={() => askReview(request, "rejected")} disabled={reviewMutation.isPending}><XCircle className="size-4" />Refuser la demande</Button>
                   </div>
                 </div>
               )}
@@ -177,6 +198,36 @@ function AdminSubscriptionsPage() {
           </Button>
         </div>
       </Panel>
+
+      <AlertDialog open={confirmation !== null} onOpenChange={(open) => { if (!open && !reviewMutation.isPending) setConfirmation(null); }}>
+        <AlertDialogContent className="w-[calc(100%-2rem)] max-w-lg p-5 sm:p-6">
+          <AlertDialogHeader>
+            <AlertDialogTitle>{confirmation?.decision === "approved" ? "Valider ce paiement ?" : "Refuser cette demande ?"}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {confirmation?.decision === "approved"
+                ? `Cette action ajoute 30 jours à l’abonnement de ${confirmation.shopName} pour ${money(confirmation.amount)}. Vérifiez le transfert avant de confirmer.`
+                : `La demande de ${confirmation?.shopName ?? "cette boutique"} sera refusée sans modifier son abonnement.`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          {confirmation?.decision === "rejected" && confirmation.reason && (
+            <p className="rounded-lg bg-muted p-3 text-sm"><span className="font-medium">Motif :</span> {confirmation.reason}</p>
+          )}
+          <AlertDialogFooter className="gap-2 sm:space-x-0">
+            <AlertDialogCancel disabled={reviewMutation.isPending}>Annuler</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={reviewMutation.isPending}
+              className={confirmation?.decision === "rejected" ? "bg-destructive text-destructive-foreground hover:bg-destructive/90" : undefined}
+              onClick={(event) => {
+                if (!confirmation) return;
+                event.preventDefault();
+                reviewMutation.mutate({ id: confirmation.id, decision: confirmation.decision, ...(confirmation.reason ? { reason: confirmation.reason } : {}) });
+              }}
+            >
+              {reviewMutation.isPending ? "Enregistrement…" : confirmation?.decision === "approved" ? "Confirmer la validation" : "Confirmer le refus"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }

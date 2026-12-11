@@ -19,9 +19,13 @@ import { Route as ApiSubscriptionPaymentRecipientRouteImport } from './routes/ap
 import { Route as ApiSubscriptionProofsRouteImport } from './routes/api/subscription-proofs'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app/index'
 import { Route as AuthenticatedAppAbonnementRouteImport } from './routes/_authenticated/app/abonnement'
+import { Route as AuthenticatedAppAdminRouteRouteImport } from './routes/_authenticated/app/admin/route'
 import { Route as AuthenticatedAppBeneficesRouteImport } from './routes/_authenticated/app/benefices'
 import { Route as AuthenticatedAppParametresRouteImport } from './routes/_authenticated/app/parametres'
+import { Route as AuthenticatedAppAdminIndexRouteImport } from './routes/_authenticated/app/admin/index'
 import { Route as AuthenticatedAppAdminAbonnementsRouteImport } from './routes/_authenticated/app/admin/abonnements'
+import { Route as AuthenticatedAppAdminRolesRouteImport } from './routes/_authenticated/app/admin/roles'
+import { Route as AuthenticatedAppAdminUtilisateursRouteImport } from './routes/_authenticated/app/admin/utilisateurs'
 import { Route as AuthenticatedAppClientsIndexRouteImport } from './routes/_authenticated/app/clients/index'
 import { Route as AuthenticatedAppCommandesIndexRouteImport } from './routes/_authenticated/app/commandes/index'
 import { Route as AuthenticatedAppCommandesIdRouteImport } from './routes/_authenticated/app/commandes/$id'
@@ -33,6 +37,8 @@ import { Route as AuthenticatedAppStockIndexRouteImport } from './routes/_authen
 import { Route as AuthenticatedAppVentesIndexRouteImport } from './routes/_authenticated/app/ventes/index'
 import { Route as AuthenticatedAppVentesIdRouteImport } from './routes/_authenticated/app/ventes/$id'
 import { Route as AuthenticatedAppVentesCaisseRouteImport } from './routes/_authenticated/app/ventes/caisse'
+import { Route as AuthenticatedAppAdminBoutiquesIndexRouteImport } from './routes/_authenticated/app/admin/boutiques/index'
+import { Route as AuthenticatedAppAdminBoutiquesIdRouteImport } from './routes/_authenticated/app/admin/boutiques/$id'
 import { Route as AuthenticatedAppStockApprovisionnementsNouveauRouteImport } from './routes/_authenticated/app/stock/approvisionnements/nouveau'
 
 const IndexRoute = IndexRouteImport.update({
@@ -86,6 +92,12 @@ const AuthenticatedAppAbonnementRoute =
     path: '/abonnement',
     getParentRoute: () => AuthenticatedAppRouteRoute,
   } as any)
+const AuthenticatedAppAdminRouteRoute =
+  AuthenticatedAppAdminRouteRouteImport.update({
+    id: '/admin',
+    path: '/admin',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
 const AuthenticatedAppBeneficesRoute =
   AuthenticatedAppBeneficesRouteImport.update({
     id: '/benefices',
@@ -98,11 +110,29 @@ const AuthenticatedAppParametresRoute =
     path: '/parametres',
     getParentRoute: () => AuthenticatedAppRouteRoute,
   } as any)
+const AuthenticatedAppAdminIndexRoute =
+  AuthenticatedAppAdminIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedAppAdminRouteRoute,
+  } as any)
 const AuthenticatedAppAdminAbonnementsRoute =
   AuthenticatedAppAdminAbonnementsRouteImport.update({
-    id: '/admin/abonnements',
-    path: '/admin/abonnements',
-    getParentRoute: () => AuthenticatedAppRouteRoute,
+    id: '/abonnements',
+    path: '/abonnements',
+    getParentRoute: () => AuthenticatedAppAdminRouteRoute,
+  } as any)
+const AuthenticatedAppAdminRolesRoute =
+  AuthenticatedAppAdminRolesRouteImport.update({
+    id: '/roles',
+    path: '/roles',
+    getParentRoute: () => AuthenticatedAppAdminRouteRoute,
+  } as any)
+const AuthenticatedAppAdminUtilisateursRoute =
+  AuthenticatedAppAdminUtilisateursRouteImport.update({
+    id: '/utilisateurs',
+    path: '/utilisateurs',
+    getParentRoute: () => AuthenticatedAppAdminRouteRoute,
   } as any)
 const AuthenticatedAppClientsIndexRoute =
   AuthenticatedAppClientsIndexRouteImport.update({
@@ -170,6 +200,18 @@ const AuthenticatedAppVentesCaisseRoute =
     path: '/ventes/caisse',
     getParentRoute: () => AuthenticatedAppRouteRoute,
   } as any)
+const AuthenticatedAppAdminBoutiquesIndexRoute =
+  AuthenticatedAppAdminBoutiquesIndexRouteImport.update({
+    id: '/boutiques/',
+    path: '/boutiques/',
+    getParentRoute: () => AuthenticatedAppAdminRouteRoute,
+  } as any)
+const AuthenticatedAppAdminBoutiquesIdRoute =
+  AuthenticatedAppAdminBoutiquesIdRouteImport.update({
+    id: '/boutiques/$id',
+    path: '/boutiques/$id',
+    getParentRoute: () => AuthenticatedAppAdminRouteRoute,
+  } as any)
 const AuthenticatedAppStockApprovisionnementsNouveauRoute =
   AuthenticatedAppStockApprovisionnementsNouveauRouteImport.update({
     id: '/stock/approvisionnements/nouveau',
@@ -185,23 +227,29 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/subscription-payment-recipient': typeof ApiSubscriptionPaymentRecipientRoute
   '/api/subscription-proofs': typeof ApiSubscriptionProofsRoute
+  '/app/admin': typeof AuthenticatedAppAdminRouteRouteWithChildren
   '/app/abonnement': typeof AuthenticatedAppAbonnementRoute
   '/app/benefices': typeof AuthenticatedAppBeneficesRoute
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/app/': typeof AuthenticatedAppIndexRoute
   '/app/admin/abonnements': typeof AuthenticatedAppAdminAbonnementsRoute
+  '/app/admin/roles': typeof AuthenticatedAppAdminRolesRoute
+  '/app/admin/utilisateurs': typeof AuthenticatedAppAdminUtilisateursRoute
   '/app/commandes/$id': typeof AuthenticatedAppCommandesIdRoute
   '/app/commandes/nouveau': typeof AuthenticatedAppCommandesNouveauRoute
   '/app/produits/$id': typeof AuthenticatedAppProduitsIdRoute
   '/app/produits/nouveau': typeof AuthenticatedAppProduitsNouveauRoute
   '/app/ventes/$id': typeof AuthenticatedAppVentesIdRoute
   '/app/ventes/caisse': typeof AuthenticatedAppVentesCaisseRoute
+  '/app/admin/': typeof AuthenticatedAppAdminIndexRoute
   '/app/clients/': typeof AuthenticatedAppClientsIndexRoute
   '/app/commandes/': typeof AuthenticatedAppCommandesIndexRoute
   '/app/produits/': typeof AuthenticatedAppProduitsIndexRoute
   '/app/stock/': typeof AuthenticatedAppStockIndexRoute
   '/app/ventes/': typeof AuthenticatedAppVentesIndexRoute
+  '/app/admin/boutiques/$id': typeof AuthenticatedAppAdminBoutiquesIdRoute
   '/app/stock/approvisionnements/nouveau': typeof AuthenticatedAppStockApprovisionnementsNouveauRoute
+  '/app/admin/boutiques/': typeof AuthenticatedAppAdminBoutiquesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -215,18 +263,23 @@ export interface FileRoutesByTo {
   '/app/parametres': typeof AuthenticatedAppParametresRoute
   '/app': typeof AuthenticatedAppIndexRoute
   '/app/admin/abonnements': typeof AuthenticatedAppAdminAbonnementsRoute
+  '/app/admin/roles': typeof AuthenticatedAppAdminRolesRoute
+  '/app/admin/utilisateurs': typeof AuthenticatedAppAdminUtilisateursRoute
   '/app/commandes/$id': typeof AuthenticatedAppCommandesIdRoute
   '/app/commandes/nouveau': typeof AuthenticatedAppCommandesNouveauRoute
   '/app/produits/$id': typeof AuthenticatedAppProduitsIdRoute
   '/app/produits/nouveau': typeof AuthenticatedAppProduitsNouveauRoute
   '/app/ventes/$id': typeof AuthenticatedAppVentesIdRoute
   '/app/ventes/caisse': typeof AuthenticatedAppVentesCaisseRoute
+  '/app/admin': typeof AuthenticatedAppAdminIndexRoute
   '/app/clients': typeof AuthenticatedAppClientsIndexRoute
   '/app/commandes': typeof AuthenticatedAppCommandesIndexRoute
   '/app/produits': typeof AuthenticatedAppProduitsIndexRoute
   '/app/stock': typeof AuthenticatedAppStockIndexRoute
   '/app/ventes': typeof AuthenticatedAppVentesIndexRoute
+  '/app/admin/boutiques/$id': typeof AuthenticatedAppAdminBoutiquesIdRoute
   '/app/stock/approvisionnements/nouveau': typeof AuthenticatedAppStockApprovisionnementsNouveauRoute
+  '/app/admin/boutiques': typeof AuthenticatedAppAdminBoutiquesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -238,23 +291,29 @@ export interface FileRoutesById {
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/subscription-payment-recipient': typeof ApiSubscriptionPaymentRecipientRoute
   '/api/subscription-proofs': typeof ApiSubscriptionProofsRoute
+  '/_authenticated/app/admin': typeof AuthenticatedAppAdminRouteRouteWithChildren
   '/_authenticated/app/abonnement': typeof AuthenticatedAppAbonnementRoute
   '/_authenticated/app/benefices': typeof AuthenticatedAppBeneficesRoute
   '/_authenticated/app/parametres': typeof AuthenticatedAppParametresRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
   '/_authenticated/app/admin/abonnements': typeof AuthenticatedAppAdminAbonnementsRoute
+  '/_authenticated/app/admin/roles': typeof AuthenticatedAppAdminRolesRoute
+  '/_authenticated/app/admin/utilisateurs': typeof AuthenticatedAppAdminUtilisateursRoute
   '/_authenticated/app/commandes/$id': typeof AuthenticatedAppCommandesIdRoute
   '/_authenticated/app/commandes/nouveau': typeof AuthenticatedAppCommandesNouveauRoute
   '/_authenticated/app/produits/$id': typeof AuthenticatedAppProduitsIdRoute
   '/_authenticated/app/produits/nouveau': typeof AuthenticatedAppProduitsNouveauRoute
   '/_authenticated/app/ventes/$id': typeof AuthenticatedAppVentesIdRoute
   '/_authenticated/app/ventes/caisse': typeof AuthenticatedAppVentesCaisseRoute
+  '/_authenticated/app/admin/': typeof AuthenticatedAppAdminIndexRoute
   '/_authenticated/app/clients/': typeof AuthenticatedAppClientsIndexRoute
   '/_authenticated/app/commandes/': typeof AuthenticatedAppCommandesIndexRoute
   '/_authenticated/app/produits/': typeof AuthenticatedAppProduitsIndexRoute
   '/_authenticated/app/stock/': typeof AuthenticatedAppStockIndexRoute
   '/_authenticated/app/ventes/': typeof AuthenticatedAppVentesIndexRoute
+  '/_authenticated/app/admin/boutiques/$id': typeof AuthenticatedAppAdminBoutiquesIdRoute
   '/_authenticated/app/stock/approvisionnements/nouveau': typeof AuthenticatedAppStockApprovisionnementsNouveauRoute
+  '/_authenticated/app/admin/boutiques/': typeof AuthenticatedAppAdminBoutiquesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -266,23 +325,29 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/api/subscription-payment-recipient'
     | '/api/subscription-proofs'
+    | '/app/admin'
     | '/app/abonnement'
     | '/app/benefices'
     | '/app/parametres'
     | '/app/'
     | '/app/admin/abonnements'
+    | '/app/admin/roles'
+    | '/app/admin/utilisateurs'
     | '/app/commandes/$id'
     | '/app/commandes/nouveau'
     | '/app/produits/$id'
     | '/app/produits/nouveau'
     | '/app/ventes/$id'
     | '/app/ventes/caisse'
+    | '/app/admin/'
     | '/app/clients/'
     | '/app/commandes/'
     | '/app/produits/'
     | '/app/stock/'
     | '/app/ventes/'
+    | '/app/admin/boutiques/$id'
     | '/app/stock/approvisionnements/nouveau'
+    | '/app/admin/boutiques/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -296,18 +361,23 @@ export interface FileRouteTypes {
     | '/app/parametres'
     | '/app'
     | '/app/admin/abonnements'
+    | '/app/admin/roles'
+    | '/app/admin/utilisateurs'
     | '/app/commandes/$id'
     | '/app/commandes/nouveau'
     | '/app/produits/$id'
     | '/app/produits/nouveau'
     | '/app/ventes/$id'
     | '/app/ventes/caisse'
+    | '/app/admin'
     | '/app/clients'
     | '/app/commandes'
     | '/app/produits'
     | '/app/stock'
     | '/app/ventes'
+    | '/app/admin/boutiques/$id'
     | '/app/stock/approvisionnements/nouveau'
+    | '/app/admin/boutiques'
   id:
     | '__root__'
     | '/'
@@ -318,23 +388,29 @@ export interface FileRouteTypes {
     | '/_authenticated/onboarding'
     | '/api/subscription-payment-recipient'
     | '/api/subscription-proofs'
+    | '/_authenticated/app/admin'
     | '/_authenticated/app/abonnement'
     | '/_authenticated/app/benefices'
     | '/_authenticated/app/parametres'
     | '/_authenticated/app/'
     | '/_authenticated/app/admin/abonnements'
+    | '/_authenticated/app/admin/roles'
+    | '/_authenticated/app/admin/utilisateurs'
     | '/_authenticated/app/commandes/$id'
     | '/_authenticated/app/commandes/nouveau'
     | '/_authenticated/app/produits/$id'
     | '/_authenticated/app/produits/nouveau'
     | '/_authenticated/app/ventes/$id'
     | '/_authenticated/app/ventes/caisse'
+    | '/_authenticated/app/admin/'
     | '/_authenticated/app/clients/'
     | '/_authenticated/app/commandes/'
     | '/_authenticated/app/produits/'
     | '/_authenticated/app/stock/'
     | '/_authenticated/app/ventes/'
+    | '/_authenticated/app/admin/boutiques/$id'
     | '/_authenticated/app/stock/approvisionnements/nouveau'
+    | '/_authenticated/app/admin/boutiques/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -418,6 +494,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppAbonnementRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
+    '/_authenticated/app/admin': {
+      id: '/_authenticated/app/admin'
+      path: '/admin'
+      fullPath: '/app/admin'
+      preLoaderRoute: typeof AuthenticatedAppAdminRouteRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
     '/_authenticated/app/benefices': {
       id: '/_authenticated/app/benefices'
       path: '/benefices'
@@ -432,12 +515,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppParametresRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
+    '/_authenticated/app/admin/': {
+      id: '/_authenticated/app/admin/'
+      path: '/'
+      fullPath: '/app/admin/'
+      preLoaderRoute: typeof AuthenticatedAppAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAppAdminRouteRoute
+    }
     '/_authenticated/app/admin/abonnements': {
       id: '/_authenticated/app/admin/abonnements'
-      path: '/admin/abonnements'
+      path: '/abonnements'
       fullPath: '/app/admin/abonnements'
       preLoaderRoute: typeof AuthenticatedAppAdminAbonnementsRouteImport
-      parentRoute: typeof AuthenticatedAppRouteRoute
+      parentRoute: typeof AuthenticatedAppAdminRouteRoute
+    }
+    '/_authenticated/app/admin/roles': {
+      id: '/_authenticated/app/admin/roles'
+      path: '/roles'
+      fullPath: '/app/admin/roles'
+      preLoaderRoute: typeof AuthenticatedAppAdminRolesRouteImport
+      parentRoute: typeof AuthenticatedAppAdminRouteRoute
+    }
+    '/_authenticated/app/admin/utilisateurs': {
+      id: '/_authenticated/app/admin/utilisateurs'
+      path: '/utilisateurs'
+      fullPath: '/app/admin/utilisateurs'
+      preLoaderRoute: typeof AuthenticatedAppAdminUtilisateursRouteImport
+      parentRoute: typeof AuthenticatedAppAdminRouteRoute
     }
     '/_authenticated/app/clients/': {
       id: '/_authenticated/app/clients/'
@@ -516,6 +620,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppVentesCaisseRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
+    '/_authenticated/app/admin/boutiques/': {
+      id: '/_authenticated/app/admin/boutiques/'
+      path: '/boutiques'
+      fullPath: '/app/admin/boutiques/'
+      preLoaderRoute: typeof AuthenticatedAppAdminBoutiquesIndexRouteImport
+      parentRoute: typeof AuthenticatedAppAdminRouteRoute
+    }
+    '/_authenticated/app/admin/boutiques/$id': {
+      id: '/_authenticated/app/admin/boutiques/$id'
+      path: '/boutiques/$id'
+      fullPath: '/app/admin/boutiques/$id'
+      preLoaderRoute: typeof AuthenticatedAppAdminBoutiquesIdRouteImport
+      parentRoute: typeof AuthenticatedAppAdminRouteRoute
+    }
     '/_authenticated/app/stock/approvisionnements/nouveau': {
       id: '/_authenticated/app/stock/approvisionnements/nouveau'
       path: '/stock/approvisionnements/nouveau'
@@ -526,12 +644,40 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedAppAdminRouteRouteChildren {
+  AuthenticatedAppAdminAbonnementsRoute: typeof AuthenticatedAppAdminAbonnementsRoute
+  AuthenticatedAppAdminRolesRoute: typeof AuthenticatedAppAdminRolesRoute
+  AuthenticatedAppAdminUtilisateursRoute: typeof AuthenticatedAppAdminUtilisateursRoute
+  AuthenticatedAppAdminIndexRoute: typeof AuthenticatedAppAdminIndexRoute
+  AuthenticatedAppAdminBoutiquesIdRoute: typeof AuthenticatedAppAdminBoutiquesIdRoute
+  AuthenticatedAppAdminBoutiquesIndexRoute: typeof AuthenticatedAppAdminBoutiquesIndexRoute
+}
+
+const AuthenticatedAppAdminRouteRouteChildren: AuthenticatedAppAdminRouteRouteChildren =
+  {
+    AuthenticatedAppAdminAbonnementsRoute:
+      AuthenticatedAppAdminAbonnementsRoute,
+    AuthenticatedAppAdminRolesRoute: AuthenticatedAppAdminRolesRoute,
+    AuthenticatedAppAdminUtilisateursRoute:
+      AuthenticatedAppAdminUtilisateursRoute,
+    AuthenticatedAppAdminIndexRoute: AuthenticatedAppAdminIndexRoute,
+    AuthenticatedAppAdminBoutiquesIdRoute:
+      AuthenticatedAppAdminBoutiquesIdRoute,
+    AuthenticatedAppAdminBoutiquesIndexRoute:
+      AuthenticatedAppAdminBoutiquesIndexRoute,
+  }
+
+const AuthenticatedAppAdminRouteRouteWithChildren =
+  AuthenticatedAppAdminRouteRoute._addFileChildren(
+    AuthenticatedAppAdminRouteRouteChildren,
+  )
+
 interface AuthenticatedAppRouteRouteChildren {
+  AuthenticatedAppAdminRouteRoute: typeof AuthenticatedAppAdminRouteRouteWithChildren
   AuthenticatedAppAbonnementRoute: typeof AuthenticatedAppAbonnementRoute
   AuthenticatedAppBeneficesRoute: typeof AuthenticatedAppBeneficesRoute
   AuthenticatedAppParametresRoute: typeof AuthenticatedAppParametresRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
-  AuthenticatedAppAdminAbonnementsRoute: typeof AuthenticatedAppAdminAbonnementsRoute
   AuthenticatedAppCommandesIdRoute: typeof AuthenticatedAppCommandesIdRoute
   AuthenticatedAppCommandesNouveauRoute: typeof AuthenticatedAppCommandesNouveauRoute
   AuthenticatedAppProduitsIdRoute: typeof AuthenticatedAppProduitsIdRoute
@@ -547,11 +693,11 @@ interface AuthenticatedAppRouteRouteChildren {
 }
 
 const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
+  AuthenticatedAppAdminRouteRoute: AuthenticatedAppAdminRouteRouteWithChildren,
   AuthenticatedAppAbonnementRoute: AuthenticatedAppAbonnementRoute,
   AuthenticatedAppBeneficesRoute: AuthenticatedAppBeneficesRoute,
   AuthenticatedAppParametresRoute: AuthenticatedAppParametresRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
-  AuthenticatedAppAdminAbonnementsRoute: AuthenticatedAppAdminAbonnementsRoute,
   AuthenticatedAppCommandesIdRoute: AuthenticatedAppCommandesIdRoute,
   AuthenticatedAppCommandesNouveauRoute: AuthenticatedAppCommandesNouveauRoute,
   AuthenticatedAppProduitsIdRoute: AuthenticatedAppProduitsIdRoute,

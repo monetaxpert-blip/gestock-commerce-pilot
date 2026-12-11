@@ -1,10 +1,11 @@
-# Paiement manuel des abonnements
+# Administration plateforme du brouillon
 
-- [ ] Vérifier le schéma, l'authentification et l'historique des migrations.
-- [ ] Ajouter le schéma, les politiques et les opérations atomiques via Lovable Cloud.
-- [ ] Créer le stockage privé et le dépôt de preuves validé côté serveur.
-- [ ] Construire la page Abonnement commerçant et l'historique des demandes.
-- [ ] Construire l'administration protégée, la consultation des preuves et les décisions.
-- [ ] Ajouter et exécuter les tests métier, sécurité et interface.
-- [ ] Vérifier le build, le responsive et les parcours essentiels.
-- [ ] Committer les changements sans publier en production.
+- [x] Ajouter les rôles plateforme et le journal d’actions dans la base isolée.
+- [x] Empêcher la reprise automatique d’un administrateur révoqué.
+- [x] Sauvegarder et restaurer exactement l’état d’une boutique suspendue.
+- [ ] Construire la garde et la navigation d’administration.
+- [ ] Construire la vue d’ensemble, les boutiques et le détail boutique.
+- [ ] Construire les utilisateurs, les rôles et finaliser les abonnements.
+- [ ] Ajouter et exécuter les tests métier, sécurité et routage.
+- [ ] Vérifier le build, le responsive et les parcours admin du brouillon.
+- [ ] Committer les changements du brouillon sans publier ni fusionner.
