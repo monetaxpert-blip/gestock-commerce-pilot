@@ -13,10 +13,17 @@ export function adminShopStatus(
 ): { label: string; tone: Tone } {
   if (shop.plan === "suspended") return { label: "Suspendue", tone: "danger" };
   if (shop.plan === "active") {
-    if (!shop.subscription_ends_at || new Date(shop.subscription_ends_at) > now) return { label: "Active", tone: "success" };
+    if (!shop.subscription_ends_at) return { label: "À vérifier", tone: "warning" };
+    const subscriptionEnd = new Date(shop.subscription_ends_at);
+    if (!Number.isNaN(subscriptionEnd.getTime()) && subscriptionEnd > now) {
+      return { label: "Active", tone: "success" };
+    }
     return { label: "Expirée", tone: "warning" };
   }
-  if (shop.plan === "trial" && new Date(shop.trial_ends_at) > now) return { label: "Essai en cours", tone: "info" };
+  if (shop.plan === "trial") {
+    const trialEnd = new Date(shop.trial_ends_at);
+    if (!Number.isNaN(trialEnd.getTime()) && trialEnd > now) return { label: "Essai en cours", tone: "info" };
+  }
   return { label: "Expirée", tone: "warning" };
 }
 
