@@ -64,6 +64,27 @@
       "when": 1796385422624,
       "tag": "0008_admin_supportgestock",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796828946871,
+      "tag": "0009_platform_admin_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796991884700,
+      "tag": "0010_platform_admin_reactivation_safety",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796991930704,
+      "tag": "0011_admin_shop_detail_read",
+      "breakpoints": true
     }
   ]
 }

@@ -69,7 +69,7 @@ function SidebarBody({ path, onNavigate }: { path: string; onNavigate?: (() => v
   const { shop, access } = useShop();
   const adminQuery = useQuery(adminStatusQuery);
   const accountItems: NavItem[] = adminQuery.data === true
-    ? [...ACCOUNT, { to: "/app/admin/abonnements", label: "Paiements", icon: ShieldCheck }]
+    ? [...ACCOUNT, { to: "/app/admin", label: "Administration", icon: ShieldCheck, exact: true }]
     : ACCOUNT;
   const qc = useQueryClient();
   const navigate = useNavigate();

@@ -39,17 +39,25 @@ export async function createProofSignedUrl(path: string): Promise<string> {
   return data.signedUrl;
 }
 
+/**
+ * Ouvre une fenêtre pendant le clic utilisateur, avant l'appel réseau, pour
+ * éviter que le navigateur bloque le nouvel onglet après l'attente de l'URL signée.
+ */
 export async function openPrivateProof(path: string): Promise<void> {
-  const url = await createProofSignedUrl(path);
-  const link = document.createElement("a");
-  link.href = url;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-}
+  const popup = window.open("about:blank", "_blank");
+  if (!popup) {
+    throw new Error("Le navigateur a bloqué l’ouverture. Autorisez les fenêtres surgissantes puis réessayez.");
+  }
 
+  popup.opener = null;
+  try {
+    const url = await createProofSignedUrl(path);
+    popup.location.replace(url);
+  } catch (error) {
+    popup.close();
+    throw error;
+  }
+}
 
 export const adminSubscriptionReviewsQuery = queryOptions({
   queryKey: ["admin-subscription-reviews"],
