@@ -13,7 +13,9 @@ export function adminShopStatus(
 ): { label: string; tone: Tone } {
   if (shop.plan === "suspended") return { label: "Suspendue", tone: "danger" };
   if (shop.plan === "active") {
-    if (!shop.subscription_ends_at) return { label: "À vérifier", tone: "warning" };
+    // L’application autorise explicitement les abonnements actifs sans échéance.
+    // L’administration doit refléter la même règle d’accès.
+    if (!shop.subscription_ends_at) return { label: "Active · sans échéance", tone: "success" };
     const subscriptionEnd = new Date(shop.subscription_ends_at);
     if (!Number.isNaN(subscriptionEnd.getTime()) && subscriptionEnd > now) {
       return { label: "Active", tone: "success" };
