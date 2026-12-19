@@ -14,8 +14,8 @@ describe("État d’accès affiché par l’administration", () => {
     expect(adminShopStatus({ plan: "active", trial_ends_at: BEFORE, subscription_ends_at: AFTER }, NOW)).toEqual({ label: "Active", tone: "success" });
   });
 
-  it("signale un abonnement actif sans échéance au lieu de l'afficher comme valide", () => {
-    expect(adminShopStatus({ plan: "active", trial_ends_at: BEFORE, subscription_ends_at: null }, NOW)).toEqual({ label: "À vérifier", tone: "warning" });
+  it("reconnaît un abonnement actif sans échéance comme accessible, conformément à la règle de l’application", () => {
+    expect(adminShopStatus({ plan: "active", trial_ends_at: BEFORE, subscription_ends_at: null }, NOW)).toEqual({ label: "Active · sans échéance", tone: "success" });
   });
 
   it("signale une échéance d'abonnement illisible comme expirée", () => {
