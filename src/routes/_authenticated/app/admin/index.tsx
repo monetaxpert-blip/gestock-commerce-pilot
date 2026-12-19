@@ -32,10 +32,10 @@ function AdminOverviewPage() {
         <Panel><ErrorState error={overviewQuery.error} onRetry={() => void overviewQuery.refetch()} /></Panel>
       ) : overview ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard label="Boutiques" value={overview.shops} icon={Store} hint={`${overview.active_shops} active${overview.active_shops > 1 ? "s" : ""}`} />
-          <StatCard label="Abonnements à vérifier" value={overview.pending_requests} icon={CreditCard} hint="Transferts en attente" tone={overview.pending_requests ? "brand" : "default"} />
-          <StatCard label="Utilisateurs" value={overview.users} icon={Users} hint={`${overview.admins} administrateur${overview.admins > 1 ? "s" : ""}`} />
-          <StatCard label="Boutiques suspendues" value={overview.suspended_shops} icon={ShieldCheck} hint={`${overview.expired_shops} accès expiré${overview.expired_shops > 1 ? "s" : ""}`} />
+          <StatCard label="Boutiques" value={overview.shops} icon={Store} hint="Espaces commerçants enregistrés" />
+          <StatCard label="Demandes de paiement en attente" value={overview.pending_requests} icon={CreditCard} hint="Transferts à examiner" tone={overview.pending_requests ? "brand" : "default"} />
+          <StatCard label="Utilisateurs" value={overview.users} icon={Users} hint="Comptes enregistrés sur la plateforme" />
+          <StatCard label="Boutiques suspendues" value={overview.suspended_shops} icon={ShieldCheck} hint="Espaces actuellement suspendus" />
         </div>
       ) : null}
 
